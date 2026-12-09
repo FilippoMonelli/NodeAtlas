@@ -76,7 +76,10 @@
         <rect id="bgrect" width="100%" height="100%" fill="url(#dots)"/>
         <g id="world"><g id="layerZones"></g><g id="layerEdges"></g><g id="layerNodes"></g><g id="layerOver"></g></g>
       </svg>
-      <div class="palette" id="palette"></div>
+      <div class="board-left" id="boardLeft">
+        <div class="palette" id="palette"></div>
+        <div class="titleblock" id="titleblock"></div>
+      </div>
       {% if "scan" in FEATURES %}<aside class="scan-panel" id="scanPanel" aria-label="{% translate 'Scansione di rete' %}" hidden></aside>{% endif %}
       <div class="searchbox" id="searchBox"></div>
       <div class="zoom">
@@ -84,7 +87,6 @@
         <button id="zIn" class="icon-btn" type="button" title="{% translate 'Ingrandisci' %}" aria-label="{% translate 'Ingrandisci' %}"></button>
         <button id="zFit" class="icon-btn" type="button" title="{% translate 'Adatta alla finestra' %}" aria-label="{% translate 'Adatta alla finestra' %}"></button>
       </div>
-      <div class="titleblock" id="titleblock"></div>
       <div class="banner" id="banner" hidden>
         <span>{% translate 'Questa è una lavagna di esempio. Modificala oppure parti da zero.' %}</span>
         <button id="bannerNew" class="btn small primary" type="button">{% translate 'Parti da vuoto' %}</button>

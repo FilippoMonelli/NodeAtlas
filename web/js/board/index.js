@@ -56,8 +56,23 @@ export function initBoard({ store }) {
   // ---- panels ----------------------------------------------------------
 
   const boardView = $('boardView');
+  /** The title block drops its legend when the palette and the whole block do not fit one above the other. */
+  function fitLeftColumn() {
+    const column = $('boardLeft');
+    const palette = $('palette');
+    const block = $('titleblock');
+    block.classList.remove('tb-compact');
+    const gap = parseFloat(getComputedStyle(column).rowGap) || 0;
+    const paletteHeight = palette.offsetHeight ? palette.scrollHeight + palette.offsetHeight - palette.clientHeight : 0;
+    const needed = paletteHeight + (block.offsetHeight ? gap + block.offsetHeight : 0);
+    block.classList.toggle('tb-compact', needed > column.clientHeight);
+    // on a narrow screen the search box and the banner are placed below the palette (responsive.css)
+    boardView.style.setProperty('--palette-h', `${palette.offsetHeight}px`);
+  }
+
   function refreshChrome() {
     renderTitleBlock($('titleblock'), store.state);
+    fitLeftColumn();
     $('emptyHint').hidden = store.nodes.length > 0 || (store.state.zones || []).length > 0;
     $('emptyHint').firstElementChild.textContent =
       store.state.kind === 'network'
@@ -129,6 +144,8 @@ export function initBoard({ store }) {
   viewport.apply();
   renderer.renderAll();
   refreshChrome();
+
+  if (window.ResizeObserver) new ResizeObserver(fitLeftColumn).observe($('boardLeft'));
 
   // fit once the SVG has a real size
   if (window.ResizeObserver) {

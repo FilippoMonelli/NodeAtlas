@@ -140,3 +140,59 @@ def test_two_editors_get_a_conflict_instead_of_overwriting(open_page, users):
     assert [n["type"] for n in server_data(board)["nodes"]] == ["switch"]
     bruno.locator("#conflictReload").click()
     expect(bruno.locator("#layerNodes .node")).to_have_count(1)
+
+
+def overlap(a, b):
+    """Height of the overlap of two bounding boxes (0 when they do not overlap)."""
+    if a["x"] + a["width"] <= b["x"] or b["x"] + b["width"] <= a["x"]:
+        return 0
+    return max(0, min(a["y"] + a["height"], b["y"] + b["height"]) - max(a["y"], b["y"]))
+
+
+@pytest.mark.parametrize("height", [1100, 900, 700, 500])
+def test_the_palette_never_covers_the_title_block(open_page, users, height):
+    board = Board.new(users["anna"], "Rete", "network")
+    page = open_page(users["anna"])
+    page.set_viewport_size({"width": 1400, "height": height})
+    page.goto(f"/b/{board.public_id}/")
+    palette, block = page.locator("#palette"), page.locator("#titleblock")
+    expect(block.locator(".tb-name")).to_have_text("Rete")
+    assert overlap(palette.bounding_box(), block.bounding_box()) == 0
+    # every button of the palette can still be reached
+    last = palette.locator(".pal-btn").last
+    last.scroll_into_view_if_needed()
+    expect(last).to_be_in_viewport()
+    if height >= 1100:
+        expect(block.locator(".tb-leg")).to_be_visible()
+
+
+@pytest.mark.parametrize("width", [390, 700])
+def test_on_a_narrow_screen_the_search_box_stays_below_the_palette(open_page, users, width):
+    board = Board.new(users["anna"], "Rete", "network")
+    page = open_page(users["anna"])
+    page.set_viewport_size({"width": width, "height": 800})
+    page.goto(f"/b/{board.public_id}/")
+    palette, search = page.locator("#palette"), page.locator("#searchBox .search-input")
+    expect(search).to_be_visible()
+    assert overlap(palette.bounding_box(), search.bounding_box()) == 0
+    search.fill("x")  # the search still works
+    expect(page.locator("#searchBox .search-none, #searchBox .search-results")).not_to_have_count(0)
+
+
+@pytest.mark.parametrize("width", [320, 390, 600, 820, 1024])
+def test_the_top_bar_fits_the_screen(open_page, users, width):
+    board = Board.new(users["anna"], "Rete", "network")
+    page = open_page(users["anna"])
+    page.set_viewport_size({"width": width, "height": 800})
+    page.goto(f"/b/{board.public_id}/")
+    saved(page)
+    outside = page.evaluate(
+        """sel => [...document.querySelectorAll(sel)]
+            .filter(e => e.offsetParent !== null && !e.closest('.menu-pop'))
+            .map(e => [e.id || e.textContent.trim().slice(0, 20), e.getBoundingClientRect()])
+            .filter(([, r]) => r.left < 0 || r.right > window.innerWidth + 0.5)
+            .map(([name]) => name)""",
+        ".top button, .top summary, .top a, .top .status",
+    )
+    assert outside == []
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")

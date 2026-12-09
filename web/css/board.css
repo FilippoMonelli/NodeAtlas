@@ -28,10 +28,24 @@
 #dotc {
   fill: var(--grid);
 }
-.palette {
+/* left column: the palette at the top, the title block at the bottom; they never overlap */
+.board-left {
   position: absolute;
   left: 12px;
   top: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  z-index: 5;
+  pointer-events: none;
+}
+.palette {
+  pointer-events: auto;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -39,7 +53,6 @@
   border: 1px solid var(--line2);
   border-radius: 6px;
   padding: 8px;
-  z-index: 5;
 }
 .pal-title {
   font: 500 10px var(--mono);
@@ -83,10 +96,8 @@
   z-index: 5;
 }
 .titleblock {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  z-index: 4;
+  flex: none;
+  margin-top: auto;
   background: var(--surface);
   border: 1px solid var(--line2);
   padding: 8px 12px;
@@ -116,6 +127,10 @@
   grid-template-columns: 1fr 1fr;
   gap: 3px 12px;
   font-size: 11.5px;
+}
+/* not enough height for both panels: the legend (the same colours as the palette) is left out */
+.titleblock.tb-compact .tb-leg {
+  display: none;
 }
 .tb-leg li {
   display: flex;
@@ -414,7 +429,7 @@
   top: 12px;
   right: 12px;
   width: min(260px, 40vw);
-  z-index: 5;
+  z-index: 7; /* its results open above the banner (6) */
 }
 .search-input {
   width: 100%;
