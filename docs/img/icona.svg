@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" role="img" aria-label="NodeAtlas">
+  <rect width="440" height="440" rx="96" fill="#1B2733"/>
+  <g transform="translate(76 76) scale(2.4)">
+    <path d="M26 38 L58 62 L92 34 M58 62 L40 94 M58 62 L96 88" fill="none" stroke="#F5F7FA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="58" cy="62" r="13" fill="#F4B740"/>
+    <circle cx="26" cy="38" r="9" fill="#1B2733" stroke="#F5F7FA" stroke-width="4.5"/>
+    <circle cx="92" cy="34" r="9" fill="#1B2733" stroke="#5CC8B8" stroke-width="4.5"/>
+    <circle cx="40" cy="94" r="9" fill="#1B2733" stroke="#5CC8B8" stroke-width="4.5"/>
+    <circle cx="96" cy="88" r="9" fill="#1B2733" stroke="#F5F7FA" stroke-width="4.5"/>
+  </g>
+</svg>

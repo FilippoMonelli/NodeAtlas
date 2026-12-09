@@ -6,7 +6,7 @@ export default [
   { ignores: ['web/vendor/**', 'node_modules/**', 'staticfiles/**', 'data/**'] },
   js.configs.recommended,
   {
-    files: ['web/js/**/*.js'],
+    files: ['web/js/**/*.js', 'docs/**/*.js'],
     languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: { ...globals.browser } },
   },
   {
