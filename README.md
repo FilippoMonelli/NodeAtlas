@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="web/img/readme/logo-dark.svg">
+    <img alt="NodeAtlas" src="web/img/readme/logo-light.svg" width="360">
+  </picture>
+</p>
+
 # NodeAtlas - "The atlas of your infrastructure"
 
 An interactive graph board for describing company infrastructure. There are two kinds of board, chosen when the board is created:
