@@ -1,0 +1,27 @@
+{% extends "wiki/base.html" %}
+{% load i18n %}
+{% block title %}r{{ version.rev }} · {{ page.title }}{% endblock %}
+{% block wrap_class %} wide{% endblock %}
+{% block content %}
+<nav class="wiki-crumbs" aria-label="{% translate 'Percorso' %}">
+  <a href="{% url 'wiki-home' %}">{% translate "Documentazione" %}</a> / <a href="{% url 'wiki-space' space.public_id %}">{{ space.name }}</a> / <a href="{% url 'wiki-page' space.public_id page.slug %}">{{ page.title }}</a> / <a href="{% url 'wiki-page-history' space.public_id page.slug %}">{% translate "Cronologia" %}</a>
+</nav>
+<div class="list-head">
+  <h1>{{ version.title }} · r{{ version.rev }}</h1>
+  {% if can_edit and not is_current %}
+  <form method="post" action="{% url 'wiki-version-restore' space.public_id page.slug version.pk %}" data-confirm="{% translate 'Ripristinare questa versione? Il testo attuale resta nella cronologia.' %}">
+    {% csrf_token %}<button class="btn primary" type="submit">{% translate "Ripristina questa versione" %}</button>
+  </form>
+  {% endif %}
+</div>
+<p class="who">{% translate "d/m/Y H:i" as date_format %}{{ version.updated_at|date:date_format }}{% if version.author %} · {{ version.author.get_username }}{% endif %}{% if version.label %} · {{ version.label }}{% endif %}</p>
+
+{% if not is_current %}
+<h2>{% translate "Cosa è cambiato da questa versione a quella attuale" %}</h2>
+{% if title_changed %}<p class="small">{% blocktranslate with old=version.title new=page.title %}Titolo: «{{ old }}» → «{{ new }}»{% endblocktranslate %}</p>{% endif %}
+{% include "wiki/_diff.html" %}
+{% endif %}
+
+<h2>{% translate "Testo di questa versione" %}</h2>
+<div class="wiki-body version-body">{{ html|safe }}</div>
+{% endblock %}

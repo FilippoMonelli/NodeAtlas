@@ -1,0 +1,34 @@
+{% extends "wiki/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Condivisione" %} · {{ space.name }}{% endblock %}
+{% block content %}
+<nav class="wiki-crumbs" aria-label="{% translate 'Percorso' %}"><a href="{% url 'wiki-home' %}">{% translate "Documentazione" %}</a> / <a href="{% url 'wiki-space' space.public_id %}">{{ space.name }}</a></nav>
+<h1>{% blocktranslate with name=space.name %}Condividi «{{ name }}»{% endblocktranslate %}</h1>
+<p class="muted">{% blocktranslate with owner=space.owner.get_username %}Proprietario: {{ owner }}. Chi ha il ruolo «modifica» può scrivere pagine e caricare allegati, chi ha «sola lettura» può solo consultarle. Solo tu puoi eliminare lo spazio o cambiare la condivisione.{% endblocktranslate %}</p>
+
+<form method="post" class="inline-form">
+  {% csrf_token %}<input type="hidden" name="action" value="add">
+  <input type="text" name="username" placeholder="{% translate 'Nome utente' %}" aria-label="{% translate 'Nome utente' %}" required autocomplete="off">
+  <select name="role" aria-label="{% translate 'Ruolo' %}">{% for value, label in roles %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select>
+  <button class="btn primary" type="submit">{% translate "Condividi" %}</button>
+</form>
+
+<h2>{% translate "Persone con accesso" %}</h2>
+{% if members %}
+<ul class="cards">
+  {% for m in members %}
+  <li class="card">
+    <div class="card-main"><strong>{{ m.user.get_username }}</strong>{% if m.user.get_full_name %}<span class="meta">{{ m.user.get_full_name }}</span>{% endif %}</div>
+    <div class="card-actions">
+      <form method="post" class="inline-form">
+        {% csrf_token %}<input type="hidden" name="action" value="change"><input type="hidden" name="member" value="{{ m.pk }}">
+        <select name="role" data-autosubmit aria-label="{% blocktranslate with username=m.user.get_username %}Ruolo di {{ username }}{% endblocktranslate %}">{% for value, label in roles %}<option value="{{ value }}" {% if value == m.role %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+        <noscript><button class="btn small" type="submit">{% translate "Salva" %}</button></noscript>
+      </form>
+      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="remove"><input type="hidden" name="member" value="{{ m.pk }}"><button class="btn small danger" type="submit">{% translate "Rimuovi" %}</button></form>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}<p class="muted">{% translate "Non l’hai ancora condiviso con nessuno." %}</p>{% endif %}
+{% endblock %}

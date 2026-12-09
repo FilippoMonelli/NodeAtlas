@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+{% block extrahead %}{{ block.super }}
+<link rel="icon" type="image/svg+xml" href="{% static 'img/icona.svg' %}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+{% if account %}
+<script>{# The theme chosen in the profile applies here too: the admin reads it from localStorage (theme.js). #}
+try { localStorage.setItem("theme", "{{ account.theme|default:'auto' }}"); } catch (e) {}
+document.documentElement.dataset.theme = "{{ account.theme|default:'auto' }}";
+</script>{% endif %}{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin.css' %}">{% endblock %}
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}">
+  {% include "boards/_logo.html" with mark_only=True decorative=True %}
+  <span>{{ site_header|default:_('Django administration') }}</span></a></div>
+{% endblock %}
+{% block welcome-msg %}<strong>{% firstof user.get_full_name user.get_username %}</strong>{% endblock %}
+{% block userlinks %}
+  <a href="{% url 'board-list' %}">← {% translate "Torna alle lavagne" %}</a>
+  <a href="{% url 'profile' %}">{% translate "Profilo" %}</a>
+  {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">{% translate 'Cambia password' %}</a>{% endif %}
+  <form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">{% translate 'Esci' %}</button></form>
+{% endblock %}
+{% block nav-global %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}

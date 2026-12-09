@@ -1,0 +1,14 @@
+{% comment %}
+App logo, inlined so its colours follow the theme (the --logo-* variables in tokens.css and admin.css).
+Same drawing as web/img/logo.svg; the name comes from APP_NAME (settings). With mark_only=True only the board is drawn, without the name.
+{% endcomment %}<svg class="logo{% if mark_only %} logo-mark{% endif %}" xmlns="http://www.w3.org/2000/svg" viewBox="{% if mark_only %}0 0 120 120{% else %}0 0 560 120{% endif %}"{% if decorative %} aria-hidden="true"{% else %} role="img" aria-label="{{ APP_NAME }}"{% endif %}>
+  <rect x="7.5" y="13.5" width="105" height="79" rx="11" fill="var(--logo-board, #1B2733)" stroke="var(--logo-board-stroke, transparent)" stroke-width="3"/>
+  <path d="M34 42 L60 68 L86 40 M60 68 L88 74" fill="none" stroke="var(--logo-chalk, #F5F7FA)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="34" cy="42" r="8" fill="var(--logo-accent, #F4B740)"/>
+  <circle cx="60" cy="68" r="8" fill="var(--logo-board, #1B2733)" stroke="var(--logo-chalk, #F5F7FA)" stroke-width="3.5"/>
+  <circle cx="86" cy="40" r="8" fill="var(--logo-board, #1B2733)" stroke="var(--logo-accent2, #5CC8B8)" stroke-width="3.5"/>
+  <circle cx="88" cy="74" r="8" fill="var(--logo-board, #1B2733)" stroke="var(--logo-accent2, #5CC8B8)" stroke-width="3.5"/>
+  <rect x="20" y="98" width="80" height="8" rx="4" fill="var(--logo-tray, #3A4B5C)"/>
+  <rect x="68" y="94.5" width="14" height="3.5" rx="1.75" fill="var(--logo-chalk, #F5F7FA)"/>
+  {% if not mark_only %}<text x="140" y="80" font-family="'Space Grotesk', system-ui, sans-serif" font-size="58" letter-spacing="-2" fill="var(--logo-text, #1B2733)">{% if APP_NAME_HEAD %}<tspan font-weight="700">{{ APP_NAME_HEAD }}</tspan>{% endif %}<tspan font-weight="500">{{ APP_NAME_TAIL }}</tspan></text>{% endif %}
+</svg>

@@ -1,0 +1,17 @@
+{% extends "wiki/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Nuova pagina" %} · {% translate "Documentazione" %}{% endblock %}
+{% block content %}
+<nav class="wiki-crumbs" aria-label="{% translate 'Percorso' %}"><a href="{% url 'wiki-home' %}">{% translate "Documentazione" %}</a></nav>
+<h1>{% translate "Nuova pagina di documentazione" %}</h1>
+<p class="muted">{% blocktranslate with name=board.name %}La pagina avrà un link a «{{ name }}». Scegli lo spazio in cui crearla.{% endblocktranslate %}</p>
+{% if spaces %}
+<form method="get" class="inline-form">
+  <input type="hidden" name="board" value="{{ board_id }}">{% if node_id %}<input type="hidden" name="node" value="{{ node_id }}">{% endif %}
+  <select name="space" aria-label="{% translate 'Spazio' %}">{% for s in spaces %}<option value="{{ s.public_id }}">{{ s.name }}</option>{% endfor %}</select>
+  <button class="btn primary" type="submit">{% translate "Continua" %}</button>
+</form>
+{% else %}
+<p>{% translate "Non hai ancora uno spazio in cui scrivere." %} <a href="{% url 'wiki-home' %}">{% translate "Crea uno spazio" %}</a>, {% translate "poi torna sulla lavagna." %}</p>
+{% endif %}
+{% endblock %}

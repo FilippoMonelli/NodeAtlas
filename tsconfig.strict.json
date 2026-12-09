@@ -1,0 +1,6 @@
+{
+  "//": "The data model in strict mode: no value without a type, null and undefined checked. What these files import is checked the same way. npm run typecheck runs it after tsconfig.json.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "strict": true },
+  "include": ["web/js/store.js", "web/js/store/**/*.js", "web/js/store/*.d.ts", "web/js/model.js", "web/js/geometry.js"]
+}

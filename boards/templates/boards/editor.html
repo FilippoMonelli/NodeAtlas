@@ -1,0 +1,109 @@
+{% load static i18n %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}"{% if account.theme %} data-theme="{{ account.theme }}"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ board.name }} · {{ APP_NAME }}</title>
+<meta name="description" content="{% translate 'Schema logico dei backup aziendali: nodi, collegamenti e calendario dei job.' %}">
+<link rel="icon" type="image/svg+xml" href="{% static 'img/icona.svg' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+<link rel="stylesheet" href="{% static 'css/board.css' %}">
+<link rel="stylesheet" href="{% static 'css/inspector.css' %}">
+<link rel="stylesheet" href="{% static 'css/calendar.css' %}">
+{% if "scan" in FEATURES %}<link rel="stylesheet" href="{% static 'css/scan.css' %}">{% endif %}
+<link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="back" href="{% url 'board-list' %}" title="{% translate 'Torna all’elenco delle lavagne' %}" aria-label="{% translate 'Elenco delle lavagne' %}">{% include "boards/_logo.html" with mark_only=True decorative=True %}</a>
+      <nav id="crumbs" class="crumbs" aria-label="{% translate 'Percorso nella gerarchia' %}" hidden></nav>
+      <input id="boardName" class="title-input" type="text" aria-label="{% translate 'Nome della lavagna' %}" placeholder="{% translate 'Nome della lavagna' %}" autocomplete="off">
+    </div>
+    <nav class="seg" aria-label="{% translate 'Vista' %}">
+      <button id="tabBoard" type="button" aria-pressed="true">{% translate 'Lavagna' %}</button>
+      <button id="tabCal" type="button" aria-pressed="false">{% translate 'Calendario' %}</button>
+    </nav>
+    <div class="tools">
+      <button id="undo" class="icon-btn" type="button" title="{% translate 'Annulla (Ctrl+Z)' %}" aria-label="{% translate 'Annulla' %}"></button>
+      <button id="redo" class="icon-btn" type="button" title="{% translate 'Ripeti (Ctrl+Y)' %}" aria-label="{% translate 'Ripeti' %}"></button>
+      {% if "scan" in FEATURES %}<button id="scanBtn" class="btn" type="button" aria-pressed="false" hidden>{% translate 'Scansione' %}</button>{% endif %}
+      <details class="menu" id="fileMenu">
+        <summary class="btn">{% translate 'File' %}</summary>
+        <div class="menu-pop">
+          <button id="mJson" type="button">{% translate 'Salva come JSON' %}</button>
+          <button id="mSvg" type="button">{% translate 'Esporta schema in SVG' %}</button>
+          <button id="mPng" type="button">{% translate 'Esporta schema in PNG' %}</button>
+          <button id="mPdf" type="button">{% translate 'Esporta schema in PDF' %}</button>
+          <button id="mInv" type="button">{% translate 'Inventario (CSV per Excel)' %}</button>
+          <button id="mLinks" type="button">{% translate 'Elenco collegamenti (CSV)' %}</button>
+          <button id="mCopy" type="button">{% translate 'Copia JSON negli appunti' %}</button>
+          <button id="mImport" type="button">{% translate 'Importa da JSON…' %}</button>
+          <button id="mHistory" type="button">{% translate 'Cronologia versioni…' %}</button>
+          {% if config.canEdit %}<button id="mBulk" type="button">{% translate 'Importazione massiva…' %}</button>{% endif %}
+          <hr>
+          <button id="mNew" type="button">{% translate 'Nuova lavagna vuota' %}</button>
+          <button id="mSample" type="button">{% translate 'Carica l’esempio' %}</button>
+        </div>
+      </details>
+      <span id="status" class="status" role="status" aria-live="polite"></span>
+      {% if role == "owner" %}<a class="btn" href="{% url 'board-share' board.public_id %}">{% translate 'Condividi' %}</a>{% endif %}
+      {% include "boards/_user_menu.html" with show_role=True %}
+    </div>
+  </header>
+
+  {% if not config.canEdit %}<div class="readonly-bar" role="note">{% translate 'Hai accesso in sola lettura a questa lavagna: le modifiche non vengono salvate.' %}</div>{% endif %}
+
+  <div id="conflictBar" class="conflict-bar" hidden>
+    <span>{% translate 'Questa lavagna è stata modificata altrove dopo che l’hai aperta. Scegli quale versione tenere.' %}</span>
+    <button id="conflictReload" class="btn small" type="button">{% translate 'Ricarica quella del server' %}</button>
+    <button id="conflictOverwrite" class="btn small danger" type="button">{% translate 'Sovrascrivi con la mia' %}</button>
+  </div>
+
+  <section id="boardView" class="view">
+    <div class="canvas-wrap" id="wrap">
+      <svg id="svg" role="application" aria-label="{% translate 'Lavagna dello schema dei backup' %}">
+        <defs>
+          <pattern id="dots" patternUnits="userSpaceOnUse" width="24" height="24"><circle id="dotc" cx="12" cy="12" r="1"/></pattern>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>
+          <marker id="arrSel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <rect id="bgrect" width="100%" height="100%" fill="url(#dots)"/>
+        <g id="world"><g id="layerZones"></g><g id="layerEdges"></g><g id="layerNodes"></g><g id="layerOver"></g></g>
+      </svg>
+      <div class="palette" id="palette"></div>
+      {% if "scan" in FEATURES %}<aside class="scan-panel" id="scanPanel" aria-label="{% translate 'Scansione di rete' %}" hidden></aside>{% endif %}
+      <div class="searchbox" id="searchBox"></div>
+      <div class="zoom">
+        <button id="zOut" class="icon-btn" type="button" title="{% translate 'Riduci' %}" aria-label="{% translate 'Riduci' %}"></button>
+        <button id="zIn" class="icon-btn" type="button" title="{% translate 'Ingrandisci' %}" aria-label="{% translate 'Ingrandisci' %}"></button>
+        <button id="zFit" class="icon-btn" type="button" title="{% translate 'Adatta alla finestra' %}" aria-label="{% translate 'Adatta alla finestra' %}"></button>
+      </div>
+      <div class="titleblock" id="titleblock"></div>
+      <div class="banner" id="banner" hidden>
+        <span>{% translate 'Questa è una lavagna di esempio. Modificala oppure parti da zero.' %}</span>
+        <button id="bannerNew" class="btn small primary" type="button">{% translate 'Parti da vuoto' %}</button>
+      </div>
+      <div class="empty-hint" id="emptyHint" hidden><p>{% translate 'La lavagna è vuota. Aggiungi una sorgente, un job o un repository dal pannello a sinistra.' %}</p></div>
+    </div>
+    <aside id="inspector" class="inspector" aria-label="{% translate 'Dettagli' %}"></aside>
+  </section>
+
+  <section id="calView" class="view" hidden></section>
+</div>
+
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<datalist id="dl-keys"><option value="RPO"><option value="RTO"><option value="Referente"><option value="Contratto"><option value="Ticket"><option value="Percorso"><option value="Credenziali in"><option value="Runbook"></datalist>
+<datalist id="dl-edge"><option value="SMB"><option value="NFS"><option value="Agent"><option value="Replica"><option value="Snapshot"><option value="S3"><option value="Copia"><option value="Trunk"><option value="Access"><option value="Uplink"><option value="WAN"><option value="PoE"><option value="Fibra"><option value="Wi-Fi"><option value="1G"><option value="10G"></datalist>
+
+{{ config|json_script:"board-config" }}
+<script type="module" src="{% static 'js/main.js' %}"></script>
+<script src="{% static 'js/page.js' %}" defer></script>
+<script src="{% static 'js/user-menu.js' %}" defer></script>
+</body>
+</html>

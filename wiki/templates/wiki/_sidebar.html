@@ -1,0 +1,5 @@
+{% load i18n %}<aside class="wiki-side" aria-label="{% translate 'Pagine dello spazio' %}">
+  <a class="side-space" href="{% url 'wiki-space' space.public_id %}">{{ space.name }}</a>
+  {% if tree %}{% include "wiki/_tree.html" with nodes=tree %}{% else %}<p class="muted small">{% translate "Nessuna pagina." %}</p>{% endif %}
+  {% if role == "owner" or role == "editor" %}<a class="btn small side-new" href="{% url 'wiki-page-new' space.public_id %}">+ {% translate "Nuova pagina" %}</a>{% endif %}
+</aside>

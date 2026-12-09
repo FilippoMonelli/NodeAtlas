@@ -1,0 +1,72 @@
+{% extends "boards/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Importazione massiva" %} · {{ board.name }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'board-editor' board.public_id %}">← {{ board.name }}</a></p>
+<h1>{% translate "Importazione massiva" %}</h1>
+<p class="muted">{% blocktranslate %}Aggiungi molti nodi e collegamenti in una volta sola, da un foglio di calcolo ODS (LibreOffice; si apre e si compila anche con Excel). I nodi e i collegamenti si aggiungono a quelli che ci sono già: niente viene modificato o cancellato.{% endblocktranslate %}</p>
+
+{% if plan %}
+<section class="import-step">
+  <h2>{% translate "Anteprima" %}</h2>
+  <p>{% blocktranslate with filename=filename %}Il file «{{ filename }}» è corretto.{% endblocktranslate %}
+     {% blocktranslate with nodes=plan.nodes|length links=plan.links|length %}Verranno aggiunti {{ nodes }} nodi e {{ links }} collegamenti.{% endblocktranslate %}</p>
+  <ul class="import-summary">{% for label, n in summary %}<li><strong>{{ n }}</strong> {{ label }}</li>{% endfor %}</ul>
+  <table class="import-table">
+    <thead><tr><th>{{ headers.nodes_headers.0 }}</th><th>{{ headers.nodes_headers.1 }}</th><th>{{ headers.nodes_headers.2 }}</th></tr></thead>
+    <tbody>{% for n in preview %}<tr><td>{{ n.name }}</td><td>{{ n.label }}</td><td>{% if n.labels %}{{ n.labels|join:", " }}{% elif n.count %}{{ n.count }}{% endif %}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% if more_nodes %}<p class="muted">{% blocktranslate with n=more_nodes %}…e altri {{ n }} nodi.{% endblocktranslate %}</p>{% endif %}
+  <p class="muted">{% blocktranslate %}I nuovi nodi vengono disposti a livelli sotto quelli già presenti (dall’alto: Internet, firewall, switch, dispositivi), senza sovrapporsi. Dopo l’importazione li sposti a mano come preferisci.{% endblocktranslate %}</p>
+  <form method="post" class="inline-form">
+    {% csrf_token %}<input type="hidden" name="action" value="confirm">
+    <button class="btn primary" type="submit">{% translate "Importa nella lavagna" %}</button>
+    <a class="btn" href="{% url 'board-import' board.public_id %}">{% translate "Annulla" %}</a>
+  </form>
+</section>
+{% else %}
+
+<section class="import-step">
+  <h2>1. {% translate "Scarica il template" %}</h2>
+  <p>{% blocktranslate with nodes=headers.nodes links=headers.links %}Il file ha due fogli. «{{ nodes }}»: un nodo per riga. «{{ links }}»: un collegamento per riga, scritto con i nomi dei nodi del primo foglio. Le intestazioni delle colonne non vanno cambiate.{% endblocktranslate %}</p>
+  <table class="import-table">
+    <thead><tr><th colspan="3">{{ headers.nodes }}</th></tr><tr>{% for h in headers.nodes_headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+  </table>
+  <table class="import-table">
+    <thead><tr><th colspan="4">{{ headers.links }}</th></tr><tr>{% for h in headers.links_headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+  </table>
+  <ul class="import-notes">
+    <li>{% blocktranslate with types=types|join:", " %}Tipi ammessi: {{ types }}.{% endblocktranslate %}</li>
+    <li>{% translate "Porte: un numero (per esempio 24) oppure un elenco di nomi separati da virgola (per esempio Gi1/0/1, Gi1/0/2). Se la lasci vuota si usa il numero predefinito del tipo. I nodi senza porte (per esempio i client) la lasciano vuota." %}</li>
+    <li>{% translate "Nei collegamenti la porta è il suo numero o il suo nome. Per un nodo senza porte, la porta resta vuota." %}</li>
+    <li>{% translate "I nomi dei nodi devono essere diversi tra loro e da quelli già presenti nella lavagna." %}</li>
+  </ul>
+  <p class="import-actions">
+    <a class="btn" href="{% url 'board-import-template' board.public_id %}">{% translate "Template vuoto (.ods)" %}</a>
+    <a class="btn" href="{% url 'board-import-template' board.public_id %}?example=1">{% translate "Template con un esempio (.ods)" %}</a>
+  </p>
+</section>
+
+<section class="import-step">
+  <h2>2. {% translate "Carica il file compilato" %}</h2>
+  <form method="post" enctype="multipart/form-data" class="inline-form">
+    {% csrf_token %}
+    <input type="file" name="file" accept=".ods,application/vnd.oasis.opendocument.spreadsheet" aria-label="{% translate 'File ODS' %}" required>
+    <button class="btn primary" type="submit">{% translate "Controlla il file" %}</button>
+  </form>
+  <p class="muted">{% translate "Il file viene controllato per intero prima di importare qualcosa: se c’è un errore non cambia niente nella lavagna, e vedrai a quale foglio e riga correggerlo." %}</p>
+</section>
+
+{% if problems %}
+<section class="import-step">
+  <h2 class="error">{% translate "Il file non è stato importato" %}</h2>
+  <p>{% blocktranslate with filename=filename %}Ci sono errori nel file «{{ filename }}». Correggili e caricalo di nuovo: nessun dato è stato importato.{% endblocktranslate %}</p>
+  <table class="import-table import-errors">
+    <thead><tr><th>{% translate "Foglio" %}</th><th>{% translate "Riga" %}</th><th>{% translate "Problema" %}</th></tr></thead>
+    <tbody>{% for p in problems %}<tr><td>{{ p.sheet }}</td><td>{{ p.row|default_if_none:"" }}</td><td>{{ p.text }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% if hidden_problems %}<p class="muted">{% blocktranslate with n=hidden_problems %}…e altri {{ n }} problemi.{% endblocktranslate %}</p>{% endif %}
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

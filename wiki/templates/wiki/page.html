@@ -1,0 +1,66 @@
+{% extends "wiki/base.html" %}
+{% load i18n %}
+{% block title %}{{ page.title }} · {{ space.name }}{% endblock %}
+{% block wrap_class %} wide wiki-wrap{% endblock %}
+{% block content %}
+<div class="wiki-layout">
+  {% include "wiki/_sidebar.html" %}
+  <article class="wiki-main">
+    <nav class="wiki-crumbs" aria-label="{% translate 'Percorso' %}">
+      <a href="{% url 'wiki-home' %}">{% translate "Documentazione" %}</a> / <a href="{% url 'wiki-space' space.public_id %}">{{ space.name }}</a>{% for a in ancestors %} / <a href="{% url 'wiki-page' space.public_id a.slug %}">{{ a.title }}</a>{% endfor %}
+    </nav>
+    <header class="page-head">
+      <h1>{{ page.title }}</h1>
+      <div class="page-actions">
+        {% if can_edit %}<a class="btn primary" href="{% url 'wiki-page-edit' space.public_id page.slug %}">{% translate "Modifica" %}</a>
+        <a class="btn" href="{% url 'wiki-page-new' space.public_id %}?parent={{ page.slug|urlencode }}">{% translate "Sottopagina" %}</a>{% endif %}
+        <a class="btn" href="{% url 'wiki-page-history' space.public_id page.slug %}">{% translate "Cronologia" %}</a>
+        <button class="btn" type="button" data-print>{% translate "Stampa / PDF" %}</button>
+      </div>
+    </header>
+    <p class="who page-meta">{% translate "Revisione" %} {{ page.rev }} · {% translate "modificata" %} {% translate "d/m/Y H:i" as date_format %}{{ page.updated_at|date:date_format }}{% if page.updated_by %} · {{ page.updated_by.get_username }}{% endif %}</p>
+
+    <div class="wiki-body">{% if page.body.strip %}{{ html|safe }}{% else %}<p class="muted">{% translate "La pagina è vuota." %}{% if can_edit %} <a href="{% url 'wiki-page-edit' space.public_id page.slug %}">{% translate "Scrivila adesso." %}</a>{% endif %}</p>{% endif %}</div>
+
+    {% if children %}
+    <section class="page-section">
+      <h2>{% translate "Sottopagine" %}</h2>
+      <ul class="plain-list">{% for c in children %}<li><a href="{% url 'wiki-page' space.public_id c.slug %}">{{ c.title }}</a></li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    {% if board_links %}
+    <section class="page-section">
+      <h2>{% translate "Lavagne collegate" %}</h2>
+      <ul class="plain-list">{% for l in board_links %}<li>{% if l.broken and l.url == "#" %}<span class="broken" title="{{ l.title }}">{{ l.label }}</span>{% else %}<a href="{{ l.url }}"{% if l.broken %} class="broken" title="{{ l.title }}"{% endif %}>{{ l.label }}</a>{% endif %}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    <section class="page-section" id="attachments">
+      <h2>{% translate "Allegati" %}</h2>
+      {% if attachments %}
+      <ul class="files">{% for f in attachments %}
+        <li>
+          <a href="{% url 'wiki-file' space.public_id page.slug f.pk %}"{% if not f.inline %} download{% endif %}>{{ f.name }}</a>
+          <span class="meta">{{ f.size|filesizeformat }}{% if f.uploaded_by %} · {{ f.uploaded_by.get_username }}{% endif %}</span>
+          {% if can_edit %}<form method="post" action="{% url 'wiki-file-delete' space.public_id page.slug f.pk %}" data-confirm="{% blocktranslate with name=f.name %}Eliminare l’allegato «{{ name }}»?{% endblocktranslate %}">{% csrf_token %}<button class="btn small danger" type="submit">{% translate "Elimina" %}</button></form>{% endif %}
+        </li>
+      {% endfor %}</ul>
+      {% else %}<p class="muted small">{% translate "Nessun allegato." %}</p>{% endif %}
+      {% if can_edit %}
+      <form method="post" action="{% url 'wiki-file-upload' space.public_id page.slug %}" enctype="multipart/form-data" class="inline-form upload-form">
+        {% csrf_token %}
+        <input type="file" name="file" multiple required aria-label="{% translate 'File da allegare' %}">
+        <button class="btn" type="submit">{% translate "Carica" %}</button>
+      </form>
+      {% endif %}
+    </section>
+
+    {% if can_edit %}
+    <form method="post" action="{% url 'wiki-page-delete' space.public_id page.slug %}" class="page-delete" data-confirm="{{ delete_text }}">
+      {% csrf_token %}<button class="btn small danger" type="submit">{% translate "Elimina pagina" %}</button>
+    </form>
+    {% endif %}
+  </article>
+</div>
+{% endblock %}

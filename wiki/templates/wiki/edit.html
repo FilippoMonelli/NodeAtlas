@@ -1,0 +1,104 @@
+{% extends "wiki/base.html" %}
+{% load i18n %}
+{% block title %}{% if page %}{% translate "Modifica" %} · {{ page.title }}{% else %}{% translate "Nuova pagina" %}{% endif %} · {{ space.name }}{% endblock %}
+{% block wrap_class %} wide wiki-wrap{% endblock %}
+{% block content %}
+<nav class="wiki-crumbs" aria-label="{% translate 'Percorso' %}">
+  <a href="{% url 'wiki-home' %}">{% translate "Documentazione" %}</a> / <a href="{% url 'wiki-space' space.public_id %}">{{ space.name }}</a>{% if page %} / <a href="{% url 'wiki-page' space.public_id page.slug %}">{{ page.title }}</a>{% endif %}
+</nav>
+<h1>{% if page %}{% translate "Modifica pagina" %}{% else %}{% translate "Nuova pagina" %}{% endif %}</h1>
+
+{% if conflict %}
+<section class="conflict">
+  <h2>{% translate "Differenze tra la versione salvata e il tuo testo" %}</h2>
+  <p class="muted small">{% translate "Righe con «−»: solo nella versione salvata da altri. Righe con «+»: solo nel tuo testo. Integra quello che serve qui sotto e salva: il tuo testo diventerà la nuova versione." %}</p>
+  {% include "wiki/_diff.html" %}
+</section>
+{% endif %}
+
+<form method="post" class="wiki-editor" id="wikiEditor"
+      action="{% if page %}{% url 'wiki-page-edit' space.public_id page.slug %}{% else %}{% url 'wiki-page-new' space.public_id %}{% endif %}"
+      data-preview-url="{% url 'wiki-preview' space.public_id %}"
+      data-msg-text="{% translate 'testo' %}" data-msg-warning="{% translate 'Attenzione' %}" data-msg-column="{% translate 'Colonna' %}"
+      data-msg-page-title="{% translate 'Titolo pagina' %}" data-msg-preview-error="{% translate 'Anteprima non disponibile: il server non risponde.' %}"
+      data-msg-uploading="{% translate 'Carico i file ({n})…' %}" data-msg-uploaded="{% translate 'File caricati: {n}. Il link è nel testo.' %}"
+      data-msg-upload-error="{% translate 'Caricamento non riuscito.' %}"
+      data-boards-url="{% url 'wiki-link-boards' %}" data-nodes-url="{% url 'wiki-link-nodes' 'BOARD' %}"
+      data-msg-suggest-boards="{% translate 'Lavagne' %}" data-msg-suggest-nodes="{% translate 'Nodi di «{board}» — oppure chiudi con ]] per tutta la lavagna' %}"
+      data-msg-no-boards="{% translate 'Nessuna lavagna trovata.' %}" data-msg-no-nodes="{% translate 'Nessun nodo trovato.' %}"
+      data-msg-suggest-error="{% translate 'Suggerimenti non disponibili.' %}" data-msg-loading="{% translate 'Carico…' %}"
+      data-msg-unnamed="{% translate 'Senza nome' %}" data-msg-suggest-hint="{% translate '↑↓ per scegliere, Invio per inserire, # per i nodi, Esc per chiudere' %}"
+      {% if page %}data-page="{{ page.slug }}" data-upload-url="{% url 'wiki-file-upload' space.public_id page.slug %}"{% endif %}>
+  {% csrf_token %}
+  <input type="hidden" name="base_rev" value="{{ base_rev }}">
+  <div class="editor-fields">
+    <label class="fld grow"><span class="lbl">{% translate "Titolo" %}</span>
+      <input type="text" name="title" value="{{ title }}" maxlength="200" required {% if not page %}autofocus{% endif %}></label>
+    <label class="fld"><span class="lbl">{% translate "Dentro la pagina" %}</span>
+      <select name="parent">
+        <option value="">{% translate "— nessuna (primo livello) —" %}</option>
+        {% for p in parents %}<option value="{{ p.slug }}"{% if parent and parent.pk == p.pk %} selected{% endif %}>{{ p.title }}</option>{% endfor %}
+      </select></label>
+  </div>
+
+  <div class="md-toolbar" role="toolbar" aria-label="{% translate 'Formattazione' %}" hidden>
+    <button type="button" class="btn small" data-md="h2" title="{% translate 'Titolo di sezione' %}">H2</button>
+    <button type="button" class="btn small" data-md="h3" title="{% translate 'Sottotitolo' %}">H3</button>
+    <button type="button" class="btn small" data-md="bold" title="{% translate 'Grassetto' %}"><b>B</b></button>
+    <button type="button" class="btn small" data-md="italic" title="{% translate 'Corsivo' %}"><i>I</i></button>
+    <button type="button" class="btn small" data-md="code" title="{% translate 'Codice' %}">&lt;/&gt;</button>
+    <button type="button" class="btn small" data-md="codeblock" title="{% translate 'Blocco di codice' %}">```</button>
+    <button type="button" class="btn small" data-md="ul" title="{% translate 'Elenco puntato' %}">•</button>
+    <button type="button" class="btn small" data-md="ol" title="{% translate 'Elenco numerato' %}">1.</button>
+    <button type="button" class="btn small" data-md="note" title="{% translate 'Nota di avviso' %}">!</button>
+    <button type="button" class="btn small" data-md="table" title="{% translate 'Tabella' %}">⊞</button>
+    <button type="button" class="btn small" data-md="link" title="{% translate 'Link a un’altra pagina' %}">[[ ]]</button>
+    <button type="button" class="btn small" data-md="board" title="{% translate 'Link a una lavagna' %}">board:</button>
+    {% if page %}<label class="btn small file-btn" title="{% translate 'Allega un file e inseriscilo nel testo' %}">{% translate "Allega…" %}<input type="file" multiple data-upload hidden></label>{% endif %}
+    <span class="seg view-switch" role="group" aria-label="{% translate 'Vista' %}">
+      <button type="button" data-view="write" aria-pressed="false">{% translate "Scrivi" %}</button>
+      <button type="button" data-view="split" aria-pressed="true">{% translate "Affiancate" %}</button>
+      <button type="button" data-view="preview" aria-pressed="false">{% translate "Anteprima" %}</button>
+    </span>
+  </div>
+
+  <div class="editor-panes" data-mode="split">
+    <textarea name="body" class="md-input" spellcheck="true" aria-label="{% translate 'Testo della pagina (Markdown)' %}">{{ body }}</textarea>
+    <div class="wiki-body md-preview" aria-live="polite" aria-label="{% translate 'Anteprima' %}"><p class="muted">{% translate "L’anteprima compare qui mentre scrivi." %}</p></div>
+  </div>
+  <p class="hint upload-status" role="status"></p>
+  {% if not page %}<p class="muted small">{% translate "Gli allegati (immagini, PDF, manuali) si aggiungono dopo il primo salvataggio: usa «Salva e continua»." %}</p>
+  {% else %}<p class="muted small">{% blocktranslate with mb=max_attachment_mb %}Puoi anche incollare o trascinare un’immagine nel testo. Massimo {{ mb }} MB per file.{% endblocktranslate %}</p>{% endif %}
+
+  <div class="editor-actions">
+    <button class="btn primary" type="submit" name="action" value="save">{% translate "Salva" %}</button>
+    <button class="btn" type="submit" name="action" value="continue">{% translate "Salva e continua" %}</button>
+    <a class="btn" href="{% if page %}{% url 'wiki-page' space.public_id page.slug %}{% else %}{% url 'wiki-space' space.public_id %}{% endif %}">{% translate "Esci senza salvare" %}</a>
+  </div>
+</form>
+
+{% if attachments %}
+<section class="page-section">
+  <h2>{% translate "Allegati della pagina" %}</h2>
+  <ul class="files">{% for f in attachments %}<li><code>{% if f.is_image %}![{{ f.name }}](file:{{ f.name|urlencode }}){% else %}[{{ f.name }}](file:{{ f.name|urlencode }}){% endif %}</code></li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+<details class="md-help">
+  <summary>{% translate "Guida rapida alla scrittura" %}</summary>
+  <table class="import-table">
+    <tbody>
+      <tr><td><code>## {% translate "Titolo" %}</code></td><td>{% translate "Titolo di sezione (### per un livello sotto)" %}</td></tr>
+      <tr><td><code>**{% translate "grassetto" %}**</code>, <code>*{% translate "corsivo" %}*</code>, <code>`{% translate "codice" %}`</code></td><td>{% translate "Stili del testo" %}</td></tr>
+      <tr><td><code>- {% translate "voce" %}</code> / <code>1. {% translate "voce" %}</code></td><td>{% translate "Elenchi" %}</td></tr>
+      <tr><td><code>```</code> … <code>```</code></td><td>{% translate "Blocco di codice o configurazione" %}</td></tr>
+      <tr><td><code>[[{% translate "Titolo pagina" %}]]</code>, <code>[[{% translate "Titolo pagina" %}|{% translate "testo" %}]]</code></td><td>{% translate "Link a una pagina dello stesso spazio (se non esiste, si crea dal link)" %}</td></tr>
+      <tr><td><code>[[board:ID]]</code>, <code>[[board:ID#NODO]]</code></td><td>{% translate "Link a una lavagna o a un suo nodo. Scrivendo [[board: compaiono le lavagne da scegliere, e dopo il # i loro nodi: l’ID si inserisce da solo. L’ID del nodo è anche nel suo pannello sulla lavagna." %}</td></tr>
+      <tr><td><code>![{% translate "descrizione" %}](file:{% translate "immagine" %}.png)</code></td><td>{% translate "Immagine allegata alla pagina" %}</td></tr>
+      <tr><td><code>[{% translate "manuale" %}](file:{% translate "manuale" %}.pdf)</code></td><td>{% translate "Link a un file allegato" %}</td></tr>
+      <tr><td><code>!!! warning "{% translate "Attenzione" %}"</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;{% translate "testo rientrato" %}</code></td><td>{% translate "Riquadro di avviso (note, tip, warning, danger)" %}</td></tr>
+      <tr><td><code>[TOC]</code></td><td>{% translate "Indice dei titoli della pagina" %}</td></tr>
+    </tbody>
+  </table>
+</details>
+{% endblock %}

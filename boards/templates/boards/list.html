@@ -1,0 +1,79 @@
+{% extends "boards/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Le tue lavagne" %} · {{ APP_NAME }}{% endblock %}
+{% block wrap_class %} wide{% endblock %}
+{% block content %}
+<div class="list-head">
+  <h1>{% translate "Lavagne" %}</h1>
+  <div class="list-head-actions">
+  <details class="new-board" id="importPanel">
+    <summary class="btn">{% translate "Importa" %}</summary>
+    <form method="post" action="{% url 'boards-import' %}" enctype="multipart/form-data" class="new-board-panel">
+      {% csrf_token %}
+      <label class="fld"><span class="lbl">{% translate "File da importare" %}</span>
+        <input type="file" name="file" accept=".brd,.zip,.json" multiple required></label>
+      <p class="muted small">{% translate "Un file .brd per lavagna, oppure uno .zip esportato con più lavagne (vanno bene anche più file insieme). Le lavagne importate sono nuove e sono tue; i sotto-progetti tra lavagne importate insieme restano collegati." %}</p>
+      <button class="btn primary" type="submit">{% translate "Importa lavagne" %}</button>
+    </form>
+  </details>
+  <details class="new-board" id="newBoard">
+    <summary class="btn primary">{% translate "Nuova lavagna" %}</summary>
+    <form method="post" class="new-board-panel">
+      {% csrf_token %}
+      <label class="fld"><span class="lbl">{% translate "Nome" %}</span>
+        <input type="text" name="name" maxlength="200" placeholder="{% translate 'Nome della nuova lavagna' %}" required></label>
+      <fieldset class="kind-pick">
+        <legend class="lbl">{% translate "Tipo di lavagna" %}</legend>
+        {% for value, label in kinds %}
+        <label class="kind-option"><input type="radio" name="kind" value="{{ value }}" required>
+          <span><strong>{{ label }}</strong>
+            <small>{% if value == "backup" %}{% translate "Sorgenti, job, repository e copie: il flusso dei backup e il calendario." %}{% else %}{% translate "Switch, firewall, VLAN e zone: l’infrastruttura di rete e le connessioni." %}{% endif %}</small></span></label>
+        {% endfor %}
+      </fieldset>
+      <button class="btn primary" type="submit">{% translate "Crea lavagna" %}</button>
+    </form>
+  </details>
+  </div>
+</div>
+
+<div class="list-tools">
+  <form method="post" action="{% url 'profile-board-list' %}" class="seg" data-list-view role="group" aria-label="{% translate 'Modo di visualizzazione' %}">
+    {% csrf_token %}
+    <button type="submit" name="view" value="list" aria-pressed="{% if view == 'list' %}true{% else %}false{% endif %}">{% translate "Elenco" %}</button>
+    <button type="submit" name="view" value="grid" aria-pressed="{% if view == 'grid' %}true{% else %}false{% endif %}">{% translate "Griglia" %}</button>
+  </form>
+  <form method="post" action="{% url 'profile-board-list' %}" class="seg" data-list-filter role="group" aria-label="{% translate 'Tipi di lavagna da mostrare' %}">
+    {% csrf_token %}
+    {% for value, label, on, count in filters %}
+    <button type="submit" name="{{ value }}" value="{% if on %}0{% else %}1{% endif %}" data-kind="{{ value }}" aria-pressed="{% if on %}true{% else %}false{% endif %}">{{ label }} <span class="count">{{ count }}</span></button>
+    {% endfor %}
+  </form>
+  {% if boards %}
+  <form method="get" action="{% url 'boards-export' %}" id="exportForm" class="select-tools">
+    <label class="pick-all" hidden><input type="checkbox" data-pick-all> {% translate "Seleziona tutte" %}</label>
+    <button class="btn" type="submit" data-export>{% translate "Esporta selezionate" %} <span class="count" data-picked></span></button>
+  </form>
+  {% endif %}
+</div>
+
+<ul class="boards cards" id="boards" data-view="{{ view }}">
+  {% for b in boards %}
+  <li class="card" data-kind="{{ b.kind }}"{% if not b.visible %} hidden{% endif %}>
+    <label class="card-pick"><input type="checkbox" name="id" value="{{ b.public_id }}" form="exportForm" aria-label="{% blocktranslate with name=b.name %}Seleziona «{{ name }}»{% endblocktranslate %}"></label>
+    <a class="card-main" href="{% url 'board-editor' b.public_id %}"><span class="kind-tag kind-{{ b.kind }}">{{ b.get_kind_display }}</span><strong>{{ b.name }}</strong>
+      {% if b.my_role == "owner" %}<span class="meta">{% translate "modificata" %} {% translate "d/m/Y H:i" as date_format %}{{ b.updated_at|date:date_format }}{% if b.parent_board %} · {% blocktranslate with name=b.parent_board.name %}sotto-progetto di {{ name }}{% endblocktranslate %}{% endif %}{% if b.children_text %} · {{ b.children_text }}{% endif %}</span>
+      {% else %}<span class="meta">{% blocktranslate with owner=b.owner.get_username %}di {{ owner }}{% endblocktranslate %} · {% if b.my_role == "editor" %}{% translate "modifica" %}{% else %}{% translate "sola lettura" %}{% endif %}</span>{% endif %}</a>
+    <div class="card-actions">
+      <a class="btn small" href="{% url 'boards-export' %}?id={{ b.public_id }}" download title="{% translate 'Scarica la lavagna come file .brd' %}">{% translate "Esporta" %}</a>
+      {% if b.my_role == "owner" %}<a class="btn small" href="{% url 'board-share' b.public_id %}">{% translate "Condividi" %}</a>{% endif %}
+      <form method="post" action="{% url 'board-duplicate' b.public_id %}">{% csrf_token %}<button class="btn small" type="submit" title="{% translate 'Crea una copia, utile come modello' %}">{% translate "Duplica" %}</button></form>
+      {% if b.my_role == "owner" %}<form method="post" action="{% url 'board-delete' b.public_id %}" data-confirm="{{ b.confirm_text }}" onsubmit="return confirm(this.dataset.confirm)">{% csrf_token %}{% if b.structure.has_parent or b.structure.children %}<input type="hidden" name="confirm_structure" value="1">{% endif %}<button class="btn small danger" type="submit">{% translate "Elimina" %}</button></form>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+<p class="muted list-empty" data-empty="none"{% if empty != "none" %} hidden{% endif %}>{% translate "Non hai ancora nessuna lavagna: creane una con «Nuova lavagna»." %}</p>
+<p class="muted list-empty" data-empty="off"{% if empty != "off" %} hidden{% endif %}>{% translate "Nessun tipo selezionato: accendi «Schema dei backup» o «Schema di rete» per vedere le lavagne." %}</p>
+<p class="muted list-empty" data-empty="filtered"{% if empty != "filtered" %} hidden{% endif %}>{% translate "Nessuna lavagna del tipo selezionato." %}</p>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/board-list.js' %}" defer></script>{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "boards/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Accedi" %} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="login">
+  <h1>{% translate "Accedi" %}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% if form.errors %}<p class="error" role="alert">{% translate "Nome utente o password non corretti." %}</p>{% endif %}
+    <label class="fld"><span class="lbl">{% translate "Nome utente" %}</span><input type="text" name="username" autocomplete="username" autofocus required></label>
+    <label class="fld"><span class="lbl">{% translate "Password" %}</span><input type="password" name="password" autocomplete="current-password" required></label>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn primary" type="submit">{% translate "Accedi" %}</button>
+  </form>
+  <p class="muted">{% translate "Gli account vengono creati da un amministratore." %}</p>
+  <p class="muted"><a href="{{ SOURCE_CODE_URL }}" target="_blank" rel="noopener">{% translate "Codice sorgente" %}</a> · {% translate "licenza AGPL-3.0" %}</p>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{
+  "name": "nodeatlas",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/js/*.test.js\"",
+    "lint": "eslint . && prettier --check .",
+    "typecheck": "tsc -p . && tsc -p tsconfig.strict.json",
+    "format": "prettier --write . && eslint --fix ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "jsdom": "^26.1.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3"
+  }
+}

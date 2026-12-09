@@ -1,0 +1,41 @@
+{% load static i18n %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}"{% if account.theme %} data-theme="{{ account.theme }}"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{ APP_NAME }}{% endblock %}</title>
+<link rel="icon" type="image/svg+xml" href="{% static 'img/icona.svg' %}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+{% block styles %}{% endblock %}
+</head>
+<body class="page">
+<header class="top">
+  <a class="brand" href="{% url 'board-list' %}">
+    {% include "boards/_logo.html" %}
+  </a>
+  {% if user.is_authenticated %}
+  {% block sections %}{% with here=request.resolver_match.url_name|default:"" %}
+  <nav class="sections" aria-label="{% translate 'Sezioni' %}">
+    <a href="{% url 'board-list' %}"{% if here|slice:":6" == "board-" %} aria-current="page"{% endif %}>{% translate "Lavagne" %}</a>
+    {% if "dashboard" in FEATURES %}<a href="{% url 'dashboard' %}"{% if here == "dashboard" %} aria-current="page"{% endif %}>{% translate "Stato della rete" %}</a>{% endif %}
+    <a href="{% url 'wiki-home' %}"{% if here|slice:":5" == "wiki-" %} aria-current="page"{% endif %}>{% translate "Documentazione" %}</a>
+    {% if "vault" in FEATURES %}<a href="{% url 'vault-home' %}"{% if here|slice:":6" == "vault-" %} aria-current="page"{% endif %}>{% translate "Password" %}</a>{% endif %}
+  </nav>
+  {% endwith %}{% endblock %}
+  <div class="tools">
+    {% include "boards/_user_menu.html" %}
+  </div>
+  {% endif %}
+</header>
+<main class="wrap{% block wrap_class %}{% endblock %}">
+  {% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<script src="{% static 'js/page.js' %}" defer></script>
+<script src="{% static 'js/user-menu.js' %}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

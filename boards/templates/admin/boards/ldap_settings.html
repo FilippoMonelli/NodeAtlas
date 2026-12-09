@@ -1,0 +1,71 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% translate "Home" %}</a> &rsaquo; <a href="{% url 'admin:app_list' app_label='boards' %}">{{ opts.app_config.verbose_name }}</a> &rsaquo; {{ title }}</div>
+{% endblock %}
+{% block content %}
+<div id="content-main" class="ldap-page">
+  <div class="ldap-status {% if active %}on{% else %}off{% endif %}">
+    <strong>{% if active %}{% translate "Accesso LDAP attivo" %}{% else %}{% translate "Accesso LDAP spento" %}{% endif %}</strong>
+    <span>
+      {% if source == "panel" %}{% translate "La configurazione è quella salvata qui" %}{% if updated_at %} ({{ updated_at|date:"d/m/Y H:i" }}{% if updated_by %}, {{ updated_by.get_username }}{% endif %}){% endif %}. {% translate "Ha la precedenza sulle variabili LDAP_* del file .env." %}
+      {% else %}{% if form.initial.enabled %}{% translate "I valori mostrati arrivano dal file .env. Salvando passano nel database e da quel momento valgono quelli." %}{% else %}{% translate "Nessuna configurazione: compila i campi e salva per attivare l'accesso con Active Directory." %}{% endif %}{% endif %}
+    </span>
+  </div>
+  {% if password_lost %}<p class="errornote">{% translate "La password dell'account di servizio salvata non si riesce più a leggere (è cambiata la chiave segreta dell'app). Inseriscila di nuovo." %}</p>{% endif %}
+  {% if form.errors %}<p class="errornote">{% translate "Controlla i campi segnalati." %}</p>{% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <fieldset class="module aligned">
+      <h2>{% translate "Server" %}</h2>
+      {% include "admin/boards/_field.html" with field=form.enabled %}
+      {% include "admin/boards/_field.html" with field=form.server_uri %}
+      {% include "admin/boards/_field.html" with field=form.bind_dn %}
+      <div class="form-row{% if form.bind_password.errors %} errors{% endif %}">
+        {{ form.bind_password.errors }}
+        <div><label for="{{ form.bind_password.id_for_label }}">{{ form.bind_password.label }}</label>
+          {{ form.bind_password }}
+          <div class="help">{% if has_password %}{% translate "Una password è salvata (cifrata). Lascia vuoto per mantenerla." %}{% else %}{% translate "Nessuna password salvata." %}{% endif %}
+            {% translate "Non viene mai mostrata." %}</div>
+          {% if has_password %}<label class="vCheckboxLabel">{{ form.clear_bind_password }} {{ form.clear_bind_password.label }}</label>{% endif %}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="module aligned">
+      <h2>{% translate "Utenti" %}</h2>
+      {% include "admin/boards/_field.html" with field=form.search_base %}
+      {% include "admin/boards/_field.html" with field=form.user_filter %}
+      {% include "admin/boards/_field.html" with field=form.username_attr %}
+      {% include "admin/boards/_field.html" with field=form.require_group %}
+      {% include "admin/boards/_field.html" with field=form.group_filter %}
+      {% include "admin/boards/_field.html" with field=form.create_users %}
+    </fieldset>
+
+    <fieldset class="module aligned">
+      <h2>{% translate "Connessione sicura" %}</h2>
+      {% include "admin/boards/_field.html" with field=form.start_tls %}
+      {% include "admin/boards/_field.html" with field=form.verify_tls %}
+      {% include "admin/boards/_field.html" with field=form.ca_certs_file %}
+    </fieldset>
+
+    <fieldset class="module aligned">
+      <h2>{% translate "Prova la connessione" %}</h2>
+      <p class="help ldap-help">{% translate "La prova usa i valori che vedi qui, anche se non sono ancora salvati, e non crea utenti. Con un utente di prova controlla anche il filtro e il gruppo." %}</p>
+      {% include "admin/boards/_field.html" with field=form.test_username %}
+      {% include "admin/boards/_field.html" with field=form.test_password %}
+      {% if steps %}
+      <ol class="ldap-steps" aria-live="polite">
+        {% for s in steps %}<li class="{% if s.ok %}ok{% else %}bad{% endif %}"><span class="mark" aria-hidden="true">{% if s.ok %}✓{% else %}✕{% endif %}</span><span><strong>{{ s.label }}</strong>{% if s.detail %}<br><span class="detail">{{ s.detail }}</span>{% endif %}</span></li>{% endfor %}
+      </ol>
+      {% endif %}
+    </fieldset>
+
+    <div class="submit-row">
+      <input type="submit" name="_save" value="{% translate 'Salva la configurazione' %}" class="default">
+      <input type="submit" name="_test" value="{% translate 'Prova la connessione' %}">
+    </div>
+  </form>
+</div>
+{% endblock %}

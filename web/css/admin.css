@@ -1,0 +1,521 @@
+/* Django admin with the same look as the rest of the app: same colours, fonts and light/dark theme.
+   It builds on the admin's CSS variables (base.css) and redefines them with the app's tokens. */
+:root,
+html[data-theme="light"] {
+  --primary: #2563eb;
+  --secondary: #2563eb;
+  --accent: #2563eb;
+  --primary-fg: #fff;
+  --body-fg: #15202b;
+  --body-bg: #f8fafb;
+  --body-quiet-color: #52616f;
+  --body-medium-color: #15202b;
+  --body-loud-color: #15202b;
+  --header-color: #15202b;
+  --header-branding-color: #15202b;
+  --header-bg: #f8fafb;
+  --header-link-color: #2563eb;
+  --breadcrumbs-fg: #52616f;
+  --breadcrumbs-link-fg: #2563eb;
+  --breadcrumbs-bg: #e3e8ed;
+  --link-fg: #2563eb;
+  --link-hover-color: #1d4ed8;
+  --link-selected-fg: #2563eb;
+  --hairline-color: #cbd3db;
+  --border-color: #a3aeba;
+  --error-fg: #b3261e;
+  --message-success-bg: #ddf3e6;
+  --message-warning-bg: #fbf1d6;
+  --message-error-bg: #fbe4e2;
+  --darkened-bg: #e3e8ed;
+  --selected-bg: #dce7fd;
+  --selected-row: #dce7fd;
+  --button-fg: #fff;
+  --button-bg: #2563eb;
+  --button-hover-bg: #1d4ed8;
+  --default-button-bg: #15202b;
+  --default-button-hover-bg: #2b3846;
+  --close-button-bg: #52616f;
+  --close-button-hover-bg: #15202b;
+  --delete-button-bg: #b3261e;
+  --delete-button-hover-bg: #8e1d17;
+  --object-tools-fg: #fff;
+  --object-tools-bg: #52616f;
+  --object-tools-hover-bg: #15202b;
+  --font-family-primary: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-monospace: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --page-bg: #edf0f3;
+  --ok: #1b7f4b;
+  --ok-soft: #ddf3e6;
+  --bad-soft: #fbe4e2;
+  /* logo (boards/_logo.html) */
+  --logo-board: #1b2733;
+  --logo-board-stroke: transparent;
+  --logo-chalk: #f5f7fa;
+  --logo-tray: #3a4b5c;
+  --logo-text: #1b2733;
+  --logo-accent: #f4b740;
+  --logo-accent2: #5cc8b8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #6b9bf2;
+    --secondary: #6b9bf2;
+    --accent: #6b9bf2;
+    --primary-fg: #0f151b;
+    --body-fg: #e6ecf2;
+    --body-bg: #18212a;
+    --body-quiet-color: #9aa9b8;
+    --body-medium-color: #e6ecf2;
+    --body-loud-color: #fff;
+    --header-color: #e6ecf2;
+    --header-branding-color: #e6ecf2;
+    --header-bg: #18212a;
+    --header-link-color: #6b9bf2;
+    --breadcrumbs-fg: #9aa9b8;
+    --breadcrumbs-link-fg: #6b9bf2;
+    --breadcrumbs-bg: #202b36;
+    --link-fg: #6b9bf2;
+    --link-hover-color: #9dbbf7;
+    --link-selected-fg: #6b9bf2;
+    --hairline-color: #2b3846;
+    --border-color: #46576a;
+    --error-fg: #f2877f;
+    --message-success-bg: #163a29;
+    --message-warning-bg: #3d3414;
+    --message-error-bg: #42201d;
+    --darkened-bg: #202b36;
+    --selected-bg: #1e2f52;
+    --selected-row: #1e2f52;
+    --button-fg: #0f151b;
+    --button-bg: #6b9bf2;
+    --button-hover-bg: #9dbbf7;
+    --default-button-bg: #e6ecf2;
+    --default-button-hover-bg: #fff;
+    --close-button-bg: #46576a;
+    --close-button-hover-bg: #6b7a89;
+    --delete-button-bg: #f2877f;
+    --delete-button-hover-bg: #f7a8a2;
+    --object-tools-fg: #e6ecf2;
+    --object-tools-bg: #2b3846;
+    --object-tools-hover-bg: #46576a;
+    --page-bg: #0f151b;
+    --ok: #59c98c;
+    --ok-soft: #163a29;
+    --bad-soft: #42201d;
+    --logo-board: #1b2733;
+    --logo-board-stroke: #f5f7fa;
+    --logo-chalk: #f5f7fa;
+    --logo-tray: #8a97a5;
+    --logo-text: #f5f7fa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --primary: #6b9bf2;
+  --secondary: #6b9bf2;
+  --accent: #6b9bf2;
+  --primary-fg: #0f151b;
+  --body-fg: #e6ecf2;
+  --body-bg: #18212a;
+  --body-quiet-color: #9aa9b8;
+  --body-medium-color: #e6ecf2;
+  --body-loud-color: #fff;
+  --header-color: #e6ecf2;
+  --header-branding-color: #e6ecf2;
+  --header-bg: #18212a;
+  --header-link-color: #6b9bf2;
+  --breadcrumbs-fg: #9aa9b8;
+  --breadcrumbs-link-fg: #6b9bf2;
+  --breadcrumbs-bg: #202b36;
+  --link-fg: #6b9bf2;
+  --link-hover-color: #9dbbf7;
+  --link-selected-fg: #6b9bf2;
+  --hairline-color: #2b3846;
+  --border-color: #46576a;
+  --error-fg: #f2877f;
+  --message-success-bg: #163a29;
+  --message-warning-bg: #3d3414;
+  --message-error-bg: #42201d;
+  --darkened-bg: #202b36;
+  --selected-bg: #1e2f52;
+  --selected-row: #1e2f52;
+  --button-fg: #0f151b;
+  --button-bg: #6b9bf2;
+  --button-hover-bg: #9dbbf7;
+  --default-button-bg: #e6ecf2;
+  --default-button-hover-bg: #fff;
+  --close-button-bg: #46576a;
+  --close-button-hover-bg: #6b7a89;
+  --delete-button-bg: #f2877f;
+  --delete-button-hover-bg: #f7a8a2;
+  --object-tools-fg: #e6ecf2;
+  --object-tools-bg: #2b3846;
+  --object-tools-hover-bg: #46576a;
+  --page-bg: #0f151b;
+  --ok: #59c98c;
+  --ok-soft: #163a29;
+  --bad-soft: #42201d;
+  --logo-board: #1b2733;
+  --logo-board-stroke: #f5f7fa;
+  --logo-chalk: #f5f7fa;
+  --logo-tray: #8a97a5;
+  --logo-text: #f5f7fa;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--body-fg);
+  font-family: var(--font-family-primary);
+}
+#container {
+  background: var(--page-bg);
+}
+/* top bar like the app's */
+#header {
+  background: var(--header-bg);
+  color: var(--header-color);
+  border-bottom: 1px solid var(--hairline-color);
+  padding: 10px 20px;
+  min-height: 0;
+}
+#site-name {
+  margin: 0;
+}
+#site-name a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--header-branding-color);
+  font: 600 15px var(--font-family-primary);
+  text-decoration: none;
+}
+#site-name .logo-mark {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+#user-tools {
+  font: 400 13px var(--font-family-primary);
+  text-transform: none;
+  letter-spacing: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+#user-tools a,
+#user-tools button {
+  color: var(--header-link-color);
+  border-bottom: 0;
+  font: inherit;
+  text-transform: none;
+}
+#user-tools a:hover,
+#user-tools button:hover {
+  text-decoration: underline;
+}
+#user-tools form {
+  display: inline;
+  margin: 0;
+}
+.theme-toggle {
+  display: none;
+} /* the theme is chosen in the profile, as in the rest of the app */
+div.breadcrumbs {
+  background: var(--breadcrumbs-bg);
+  color: var(--breadcrumbs-fg);
+  border: 0;
+  border-bottom: 1px solid var(--hairline-color);
+  padding: 10px 20px;
+  font: 400 12px var(--font-family-monospace);
+  text-transform: none;
+}
+div.breadcrumbs a {
+  color: var(--breadcrumbs-link-fg);
+}
+#content {
+  padding: 20px 24px;
+}
+h1 {
+  font: 600 24px var(--font-family-primary);
+  color: var(--body-fg);
+  margin: 0 0 16px;
+}
+h2,
+h3 {
+  font-family: var(--font-family-primary);
+}
+/* block and table headers: the app's label style */
+.module h2,
+.module caption,
+.inline-group h2 {
+  background: var(--darkened-bg);
+  color: var(--body-quiet-color);
+  font: 500 11px var(--font-family-monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 9px 12px;
+}
+.module,
+#changelist .paginator,
+.inline-group,
+fieldset.module {
+  border: 1px solid var(--hairline-color);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--body-bg);
+}
+.dashboard .module table th,
+.dashboard .module table td {
+  padding: 8px 12px;
+}
+thead th,
+.module thead th {
+  background: var(--darkened-bg);
+  color: var(--body-quiet-color);
+  font: 500 11px var(--font-family-monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+thead th a:link,
+thead th a:visited {
+  color: var(--body-quiet-color);
+}
+tbody tr:hover td,
+tbody tr:hover th {
+  background: var(--selected-bg);
+}
+td,
+th {
+  border-color: var(--hairline-color);
+}
+/* campi e pulsanti */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+input[type="number"],
+input[type="search"],
+select,
+textarea,
+.vTextField {
+  background: var(--page-bg);
+  color: var(--body-fg);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-family: inherit;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  border-color: var(--accent);
+}
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button,
+.object-tools a {
+  border-radius: 5px;
+  font-family: inherit;
+  font-weight: 500;
+}
+.submit-row {
+  background: var(--body-bg);
+  border: 1px solid var(--hairline-color);
+  border-radius: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.submit-row input {
+  margin: 0;
+}
+.object-tools a {
+  background: var(--object-tools-bg);
+}
+.messagelist li {
+  border-radius: 5px;
+  border: 1px solid var(--hairline-color);
+  font-size: 13px;
+}
+.errornote {
+  border-radius: 5px;
+}
+.help,
+.form-row .help {
+  color: var(--body-quiet-color);
+  font-size: 12px;
+}
+#changelist-filter {
+  background: var(--body-bg);
+  border: 1px solid var(--hairline-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+#changelist-filter h2 {
+  margin: 0;
+}
+#changelist-filter li.selected a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.actions {
+  background: var(--darkened-bg);
+  border-color: var(--hairline-color);
+}
+/* status labels in the user list */
+.pill {
+  display: inline-block;
+  font: 500 11px var(--font-family-monospace);
+  letter-spacing: 0.04em;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1px 9px;
+  color: var(--body-quiet-color);
+  white-space: nowrap;
+}
+.pill.ok {
+  border-color: var(--ok);
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+.pill.bad {
+  border-color: var(--error-fg);
+  color: var(--error-fg);
+  background: var(--bad-soft);
+}
+.pill.dir {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+/* LDAP configuration page */
+.ldap-page {
+  max-width: 860px;
+}
+.ldap-status {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--hairline-color);
+  border-left-width: 4px;
+  border-radius: 6px;
+  background: var(--body-bg);
+  padding: 10px 14px;
+  margin: 0 0 16px;
+}
+.ldap-status.on {
+  border-left-color: var(--ok);
+}
+.ldap-status.off {
+  border-left-color: var(--border-color);
+}
+.ldap-status span {
+  color: var(--body-quiet-color);
+  font-size: 13px;
+}
+.ldap-page .form-row {
+  padding: 10px 14px;
+}
+.ldap-page .form-row input[type="text"],
+.ldap-page .form-row input[type="password"] {
+  width: min(100%, 520px);
+}
+.ldap-page .form-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+.ldap-page .form-row > div > label:first-child:not(.vCheckboxLabel) {
+  float: none;
+  width: auto;
+  font-weight: 600;
+}
+.ldap-page .vCheckboxLabel {
+  display: inline;
+  float: none;
+  font-weight: 500;
+  padding-left: 6px;
+}
+.ldap-page .form-row > div.check-row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 4px;
+}
+.ldap-page .check-row .help {
+  flex: 1 1 100%;
+}
+.ldap-page .help {
+  margin: 0;
+  padding: 0;
+}
+.user-name small {
+  display: block;
+  color: var(--body-quiet-color);
+  font-size: 12px;
+}
+.ldap-help {
+  padding: 10px 14px 0;
+  margin: 0;
+}
+.ldap-steps {
+  list-style: none;
+  margin: 6px 14px 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ldap-steps li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid var(--hairline-color);
+  border-radius: 6px;
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+.ldap-steps li.ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.ldap-steps li.bad {
+  border-color: var(--error-fg);
+  background: var(--bad-soft);
+}
+.ldap-steps .mark {
+  font-weight: 700;
+}
+.ldap-steps .ok .mark {
+  color: var(--ok);
+}
+.ldap-steps .bad .mark {
+  color: var(--error-fg);
+}
+.ldap-steps .detail {
+  color: var(--body-quiet-color);
+  font: 400 12px var(--font-family-monospace);
+}
+#content-related .module h2,
+#recent-actions-module h2 {
+  font: 500 11px var(--font-family-monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+#content-related .module h3 {
+  font: 600 13px var(--font-family-primary);
+  color: var(--body-fg);
+  text-transform: none;
+}
+#changelist .results {
+  overflow-x: auto;
+}

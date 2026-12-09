@@ -1,0 +1,102 @@
+@media (max-width: 900px) {
+  .cal-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 820px) {
+  .top {
+    padding: 8px 16px;
+  }
+  #boardView {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inspector {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 62%;
+    border-left: 0;
+    border-top: 1px solid var(--line2);
+    box-shadow: 0 -8px 24px rgb(0 0 0 / 0.16);
+    z-index: 20;
+    display: none;
+  }
+  #boardView.has-sel .inspector {
+    display: flex;
+  }
+  .sheet-close {
+    display: inline-grid;
+  }
+  .titleblock {
+    display: none;
+  }
+  .palette {
+    flex-direction: row;
+    right: 12px;
+    overflow-x: auto;
+    padding: 6px;
+  }
+  .pal-title {
+    display: none;
+  }
+  .pal-btn {
+    padding: 3px 8px 3px 3px;
+  }
+  .banner {
+    top: 64px;
+  }
+  .zoom {
+    bottom: 12px;
+  }
+  #boardView.has-sel .zoom {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .cell {
+    min-height: 60px;
+    padding: 4px;
+  }
+  .chips {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .chip {
+    padding: 0;
+    background: none;
+  }
+  .chip .tm,
+  .chip .nm {
+    display: none;
+  }
+  .chip i {
+    width: 8px;
+    height: 8px;
+  }
+  .chip:nth-child(n + 4) {
+    display: flex;
+  }
+  .more {
+    display: none;
+  }
+  .dow {
+    padding: 5px 2px;
+    text-align: center;
+    font-size: 10px;
+  }
+  .tools {
+    margin-left: 0;
+  }
+  .sched-mid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .sched-mid .inline:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

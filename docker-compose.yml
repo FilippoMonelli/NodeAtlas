@@ -1,0 +1,89 @@
+services:
+  nodeatlas:
+    build: .
+    image: nodeatlas:latest
+    restart: unless-stopped
+    ports:
+      # localhost only. To use it on a network, put an HTTPS reverse proxy in front (see README).
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Variables are read from the .env file next to this file (see .env.example).
+      APP_NAME: ${APP_NAME:-}
+      SOURCE_CODE_URL: ${SOURCE_CODE_URL:-}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost}
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
+      DJANGO_BEHIND_HTTPS_PROXY: ${DJANGO_BEHIND_HTTPS_PROXY:-0}
+      DJANGO_HSTS_SECONDS: ${DJANGO_HSTS_SECONDS:-}
+      DJANGO_FIELD_KEY: ${DJANGO_FIELD_KEY:-}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-}
+      WIKI_MAX_ATTACHMENT_MB: ${WIKI_MAX_ATTACHMENT_MB:-}
+      # Database: the "db" service below. The credentials are the same on both sides.
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB:-nodeatlas}
+      DB_USER: ${POSTGRES_USER:-nodeatlas}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the .env file}
+      DJANGO_SUPERUSER_USERNAME: ${DJANGO_SUPERUSER_USERNAME:-}
+      DJANGO_SUPERUSER_PASSWORD: ${DJANGO_SUPERUSER_PASSWORD:-}
+      # Accesso LDAP / Active Directory (facoltativo, vedi .env.example)
+      LDAP_SERVER_URI: ${LDAP_SERVER_URI:-}
+      LDAP_SEARCH_BASE: ${LDAP_SEARCH_BASE:-}
+      LDAP_BIND_DN: ${LDAP_BIND_DN:-}
+      LDAP_BIND_PASSWORD: ${LDAP_BIND_PASSWORD:-}
+      LDAP_USER_FILTER: ${LDAP_USER_FILTER:-}
+      LDAP_USERNAME_ATTR: ${LDAP_USERNAME_ATTR:-}
+      LDAP_REQUIRE_GROUP: ${LDAP_REQUIRE_GROUP:-}
+      LDAP_GROUP_FILTER: ${LDAP_GROUP_FILTER:-}
+      LDAP_START_TLS: ${LDAP_START_TLS:-}
+      LDAP_VERIFY_TLS: ${LDAP_VERIFY_TLS:-}
+      LDAP_CA_CERTS_FILE: ${LDAP_CA_CERTS_FILE:-}
+      LDAP_CREATE_USERS: ${LDAP_CREATE_USERS:-}
+    volumes:
+      - nodeatlas-data:/data
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    # No published port: the database can only be reached by the app, inside the Compose network.
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nodeatlas}
+      POSTGRES_USER: ${POSTGRES_USER:-nodeatlas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the .env file}
+    volumes:
+      - nodeatlas-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  # HTTPS reverse proxy for use on a LAN. Off by default: enable it with COMPOSE_PROFILES=proxy in .env.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    profiles: [proxy]
+    depends_on: [nodeatlas]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      # Not ":?": Compose would then require it even with the profile off. If empty, Caddy stops with an error.
+      NODEATLAS_HOST: ${NODEATLAS_HOST:-}
+      # Empty = local CA ("internal"); an e-mail address = Let's Encrypt certificate (public domain only)
+      NODEATLAS_TLS: ${NODEATLAS_TLS:-}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Local CA and certificates: losing this volume means a new CA, to be trusted again on every client.
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  nodeatlas-data:
+  nodeatlas-pgdata:
+  caddy-data:
+  caddy-config:

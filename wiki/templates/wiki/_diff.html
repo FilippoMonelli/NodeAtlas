@@ -1,0 +1,2 @@
+{% load i18n %}{% if diff %}<pre class="diff">{% for kind, line in diff %}<span class="d{% if kind == '+' %} add{% elif kind == '-' %} del{% elif kind == '@' %} hunk{% endif %}">{% if kind == '@' %}…{% else %}{{ kind }} {{ line }}{% endif %}</span>
+{% endfor %}</pre>{% else %}<p class="muted small">{% translate "Il testo è identico." %}</p>{% endif %}

@@ -1,0 +1,16 @@
+# HTTPS reverse proxy for NodeAtlas on a LAN (the "caddy" service, profile "proxy").
+# By default Caddy creates its own local CA and signs the certificate for NODEATLAS_HOST: clients must trust
+# its root certificate once (see README, "On a network, behind a reverse proxy").
+# On the internet, set NODEATLAS_TLS to an e-mail address: Caddy then gets a Let's Encrypt certificate.
+{
+	# The container cannot (and must not) install the CA into a system trust store.
+	skip_install_trust
+	# Clients that connect by IP address send no SNI: without this Caddy would not know which certificate to use.
+	default_sni {$NODEATLAS_HOST}
+}
+
+{$NODEATLAS_HOST} {
+	tls {$NODEATLAS_TLS:internal}
+	# Caddy replaces any X-Forwarded-For sent by the client with the real address (the app reads the last entry).
+	reverse_proxy nodeatlas:8080
+}

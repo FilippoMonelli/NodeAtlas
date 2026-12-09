@@ -1,0 +1,12 @@
+# Prettier formats the frontend code and its tests only.
+*
+!web/
+!web/**/
+!web/**/*.js
+!web/**/*.css
+!tests/
+!tests/js/
+!tests/js/**/*.js
+!tools/
+!tools/*.mjs
+web/vendor/

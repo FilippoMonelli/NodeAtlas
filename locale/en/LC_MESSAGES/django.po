@@ -1,0 +1,2780 @@
+# English translation of the server-side texts (Italian is the source language).
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: NodeAtlas VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-09 15:35+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: wiki/views.py:532
+#, python-brace-format
+msgid "Caricato {n} allegato."
+msgid_plural "Caricati {n} allegati."
+msgstr[0] "Uploaded {n} attachment."
+msgstr[1] "Uploaded {n} attachments."
+
+#: boards/views.py:70
+#, python-brace-format
+msgid "Contiene {n} sotto-progetto, che resterà come lavagna indipendente."
+msgid_plural "Contiene {n} sotto-progetti, che resteranno come lavagne indipendenti."
+msgstr[0] "It contains {n} sub-project, which will remain as an independent board."
+msgstr[1] "It contains {n} sub-projects, which will remain as independent boards."
+
+#: wiki/views.py:245
+#, python-brace-format
+msgid "Eliminare «{name}» e la sua {n} pagina, con allegati e cronologia? L’operazione non si può annullare."
+msgid_plural "Eliminare «{name}» e le sue {n} pagine, con allegati e cronologia? L’operazione non si può annullare."
+msgstr[0] "Delete “{name}” and its {n} page, with attachments and history? This cannot be undone."
+msgstr[1] "Delete “{name}” and its {n} pages, with attachments and history? This cannot be undone."
+
+#: boards/views.py:353
+#, python-brace-format
+msgid "Importata {n} lavagna."
+msgid_plural "Importate {n} lavagne."
+msgstr[0] "Imported {n} board."
+msgstr[1] "Imported {n} boards."
+
+#: wiki/views.py:205
+#, python-brace-format
+msgid "{n} pagina"
+msgid_plural "{n} pagine"
+msgstr[0] "{n} page"
+msgstr[1] "{n} pages"
+
+#: wiki/views.py:215
+#, python-brace-format
+msgid "{n} risultato"
+msgid_plural "{n} risultati"
+msgstr[0] "{n} result"
+msgstr[1] "{n} results"
+
+#: boards/views.py:355
+#, python-brace-format
+msgid "{n} sotto-progetto puntava a una lavagna non inclusa nell’importazione: il nodo resta, scollegato."
+msgid_plural "{n} sotto-progetti puntavano a lavagne non incluse nell’importazione: i nodi restano, scollegati."
+msgstr[0] "{n} sub-project pointed to a board not included in the import: the node stays, unlinked."
+msgstr[1] "{n} sub-projects pointed to boards not included in the import: the nodes stay, unlinked."
+
+#: boards/views.py:107
+#, python-brace-format
+msgid "{n} sotto-progetto"
+msgid_plural "{n} sotto-progetti"
+msgstr[0] "{n} sub-project"
+msgstr[1] "{n} sub-projects"
+
+#: boards/bulk_import.py:240
+msgid "(vuota)"
+msgstr "(empty)"
+
+#: boards/templates/registration/login.html
+msgid "Accedi"
+msgstr "Sign in"
+
+#: inventory/models.py:55
+msgid "Access point / ponte radio"
+msgstr "Access point / radio link"
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "Accesso LDAP attivo"
+msgstr "LDAP sign-in is on"
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "Accesso LDAP spento"
+msgstr "LDAP sign-in is off"
+
+#: boards/ldap_auth.py:146
+msgid "Accesso anonimo (nessun account di servizio)."
+msgstr "Anonymous access (no service account)."
+
+#: boards/ldap_admin.py:19
+msgid "Accesso con Active Directory / LDAP attivo"
+msgstr "Active Directory / LDAP sign-in enabled"
+
+#: boards/ldap_auth.py:181
+msgid "Accesso con la password dell'utente"
+msgstr "Signing in with the user's password"
+
+#: boards/ldap_admin.py:25
+msgid "Account di servizio (DN o UPN)"
+msgstr "Service account (DN or UPN)"
+
+#: boards/ldap_auth.py:146
+#, python-brace-format
+msgid "Account di servizio: {dn}"
+msgstr "Service account: {dn}"
+
+#: boards/admin.py:99
+msgid "Active Directory"
+msgstr "Active Directory"
+
+#: boards/templates/boards/editor.html
+msgid "Adatta alla finestra"
+msgstr "Fit to window"
+
+#: wiki/templates/wiki/edit.html
+msgid "Affiancate"
+msgstr "Side by side"
+
+#: inventory/models.py:67
+msgid "Agente"
+msgstr "Agent"
+
+#: boards/mirror.py:400
+#, python-brace-format
+msgid "Aggiornato da «{name}»"
+msgstr "Updated from “{name}”"
+
+#: boards/mirror.py:379
+msgid "Aggiornato dal progetto padre"
+msgstr "Updated from the parent project"
+
+#: inventory/sync.py:447
+msgid "Aggiornato dall'inventario"
+msgstr "Updated from the inventory"
+
+#: boards/templates/boards/import.html
+msgid ""
+"Aggiungi molti nodi e collegamenti in una volta sola, da un foglio di calcolo ODS (LibreOffice; si apre e si compila "
+"anche con Excel). I nodi e i collegamenti si aggiungono a quelli che ci sono già: niente viene modificato o "
+"cancellato."
+msgstr ""
+"Add many nodes and links at once from an ODS spreadsheet (LibreOffice; it can also be opened and filled in with "
+"Excel). The nodes and links are added to the existing ones: nothing is changed or deleted."
+
+#: inventory/models.py:241
+msgid "Aggiunto"
+msgstr "Added"
+
+#: inventory/sync.py:428
+msgid "Aggiunto dall'inventario"
+msgstr "Added from the inventory"
+
+#: inventory/api.py:122
+#, python-brace-format
+msgid "Al massimo {n} indirizzi IP."
+msgstr "At most {n} IP addresses."
+
+#: inventory/api.py:138
+#, python-brace-format
+msgid "Al massimo {n} tag."
+msgstr "At most {n} tags."
+
+#: wiki/templates/wiki/edit.html
+msgid "Allega un file e inseriscilo nel testo"
+msgstr "Attach a file and insert it in the text"
+
+#: wiki/templates/wiki/page.html
+msgid "Allegati"
+msgstr "Attachments"
+
+#: wiki/templates/wiki/edit.html
+msgid "Allegati della pagina"
+msgstr "Page attachments"
+
+#: wiki/views.py:559
+#, python-brace-format
+msgid "Allegato «{name}» eliminato."
+msgstr "Attachment “{name}” deleted."
+
+#: wiki/templates/wiki/edit.html
+msgid "Allega…"
+msgstr "Attach…"
+
+#: inventory/models.py:57
+msgid "Altro"
+msgstr "Other"
+
+#: boards/admin.py:142
+msgid "Amministratore"
+msgstr "Administrator"
+
+#: boards/templates/boards/_user_menu.html
+msgid "Amministrazione"
+msgstr "Administration"
+
+#: boards/admin.py:15
+#, python-brace-format
+msgid "Amministrazione · {name}"
+msgstr "Administration · {name}"
+
+#: boards/templates/boards/import.html
+msgid "Annulla"
+msgstr "Undo"
+
+#: boards/templates/boards/editor.html
+msgid "Annulla (Ctrl+Z)"
+msgstr "Undo (Ctrl+Z)"
+
+#: wiki/templates/wiki/edit.html
+msgid "Anteprima"
+msgstr "Preview"
+
+#: wiki/templates/wiki/edit.html
+msgid "Anteprima non disponibile: il server non risponde."
+msgstr "Preview unavailable: the server is not responding."
+
+#: boards/forms.py:44
+msgid "Arriva dalla directory aziendale (LDAP) a ogni accesso."
+msgstr "Comes from the company directory (LDAP) at every sign-in."
+
+#: inventory/api.py:61
+msgid "Asset non trovato."
+msgstr "Asset not found."
+
+#: wiki/templates/wiki/edit.html
+msgid "Attenzione"
+msgstr "Warning"
+
+#: boards/views.py:62
+msgid "Attenzione."
+msgstr "Warning."
+
+#: inventory/models.py:152
+msgid "Attivo"
+msgstr "Active"
+
+#: boards/ldap_admin.py:41
+msgid "Attributo del nome utente"
+msgstr "User name attribute"
+
+#: boards/models.py:348
+msgid "Automatica (lingua del browser)"
+msgstr "Automatic (browser language)"
+
+#: boards/templates/boards/_user_menu.html
+msgid "Automatico"
+msgstr "Automatic"
+
+#: boards/models.py:349
+msgid "Automatico (come il sistema)"
+msgstr "Automatic (same as the system)"
+
+#: wiki/templates/wiki/home.html
+msgid "Azzera"
+msgstr "Clear"
+
+#: boards/ldap_admin.py:33
+msgid "Base di ricerca"
+msgstr "Search base"
+
+#: boards/admin.py:149
+msgid "Blocca gli utenti selezionati (non potranno più entrare)"
+msgstr "Block the selected users (they will no longer be able to sign in)"
+
+#: boards/admin.py:137
+msgid "Bloccato"
+msgstr "Blocked"
+
+#: wiki/templates/wiki/edit.html
+msgid "Blocco di codice"
+msgstr "Code block"
+
+#: wiki/templates/wiki/edit.html
+msgid "Blocco di codice o configurazione"
+msgstr "Block of code or configuration"
+
+#: boards/templates/boards/editor.html
+msgid "Calendario"
+msgstr "Calendar"
+
+#: boards/templates/boards/profile.html
+msgid "Cambia immagine…"
+msgstr "Change picture…"
+
+#: boards/templates/admin/base_site.html
+msgid "Cambia password"
+msgstr "Change password"
+
+#: inventory/models.py:239
+msgid "Cambio di stato"
+msgstr "State change"
+
+#: wiki/templates/wiki/page.html
+msgid "Carica"
+msgstr "Upload"
+
+#: boards/templates/boards/import.html
+msgid "Carica il file compilato"
+msgstr "Upload the filled-in file"
+
+#: boards/templates/boards/editor.html
+msgid "Carica l’esempio"
+msgstr "Load the example"
+
+#: boards/templates/boards/profile.html
+msgid "Carica un’immagine…"
+msgstr "Upload a picture…"
+
+#: wiki/templates/wiki/edit.html
+msgid "Caricamento non riuscito."
+msgstr "Upload failed."
+
+#: wiki/templates/wiki/edit.html
+#, python-brace-format
+msgid "Carico i file ({n})…"
+msgstr "Uploading files ({n})…"
+
+#: wiki/templates/wiki/edit.html
+msgid "Carico…"
+msgstr "Loading…"
+
+#: wiki/templates/wiki/home.html
+msgid "Cerca"
+msgstr "Search"
+
+#: wiki/templates/wiki/home.html
+msgid "Cerca nelle pagine"
+msgstr "Search the pages"
+
+#: wiki/templates/wiki/home.html
+msgid "Cerca nelle pagine…"
+msgstr "Search the pages…"
+
+#: boards/templates/boards/_user_menu.html
+msgid "Chiaro"
+msgstr "Light"
+
+#: boards/templates/boards/import.html
+#, python-format
+msgid "Ci sono errori nel file «%(filename)s». Correggili e caricalo di nuovo: nessun dato è stato importato."
+msgstr "There are errors in the file “%(filename)s”. Fix them and upload it again: no data has been imported."
+
+#: boards/bulk_import.py:303
+#, python-brace-format
+msgid "Ci sono valori nella colonna {col}, che non è prevista dal template."
+msgstr "There are values in column {col}, which is not part of the template."
+
+#: inventory/models.py:56
+msgid "Client"
+msgstr "Client"
+
+#: wiki/templates/wiki/edit.html
+msgid "Codice"
+msgstr "Code"
+
+#: boards/templates/registration/login.html
+msgid "Codice sorgente"
+msgstr "Source code"
+
+#: boards/forms.py:18
+msgid "Cognome"
+msgstr "Last name"
+
+#: inventory/models.py:178
+msgid "Collegato a"
+msgstr "Connected to"
+
+#: wiki/templates/wiki/edit.html
+msgid "Colonna"
+msgstr "Column"
+
+#: boards/bulk_import.py:238
+#, python-brace-format
+msgid ""
+"Colonna {col}: l’intestazione deve essere «{expected}», nel file c’è «{found}». Le intestazioni devono essere "
+"identiche a quelle del template."
+msgstr "Column {col}: the header must be “{expected}”, the file has “{found}”. Headers must be identical to the template’s."
+
+#: wiki/templates/wiki/space.html
+msgid "Condividi"
+msgstr "Share"
+
+#: wiki/templates/wiki/share.html
+#, python-format
+msgid "Condividi «%(name)s»"
+msgstr "Share “%(name)s”"
+
+#: wiki/views.py:282
+#, python-brace-format
+msgid "Condivisa con {username}."
+msgstr "Shared with {username}."
+
+#: wiki/templates/wiki/share.html
+msgid "Condivisione"
+msgstr "Sharing"
+
+#: wiki/views.py:287
+msgid "Condivisione rimossa."
+msgstr "Sharing removed."
+
+#: boards/ldap_admin.py:146
+msgid "Configurazione LDAP modificata (i valori, e la password, non sono registrati)."
+msgstr "LDAP configuration changed (the values, and the password, are not logged)."
+
+#: boards/ldap_admin.py:147
+msgid "Configurazione salvata."
+msgstr "Configuration saved."
+
+#: boards/ldap_auth.py:143
+msgid "Connessione al server e accesso dell'account di servizio"
+msgstr "Connecting to the server and signing in the service account"
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "Connessione sicura"
+msgstr "Secure connection"
+
+#: inventory/models.py:50
+msgid "Container"
+msgstr "Container"
+
+#: wiki/templates/wiki/new_from_board.html
+msgid "Continua"
+msgstr "Continue"
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "Controlla i campi segnalati."
+msgstr "Check the highlighted fields."
+
+#: boards/views.py:268
+msgid "Controlla i campi segnalati: non è stato salvato nulla."
+msgstr "Check the highlighted fields: nothing was saved."
+
+#: boards/templates/boards/import.html
+msgid "Controlla il file"
+msgstr "Check the file"
+
+#: inventory/api.py:177
+msgid "Controllo non valido."
+msgstr "Invalid check."
+
+#: boards/templates/boards/editor.html
+msgid "Copia JSON negli appunti"
+msgstr "Copy JSON to clipboard"
+
+#: boards/api.py:249
+#, python-brace-format
+msgid "Copia di «{name}»"
+msgstr "Copy of “{name}”"
+
+#: wiki/templates/wiki/edit.html
+msgid "Corsivo"
+msgstr "Italic"
+
+#: wiki/templates/wiki/version.html
+msgid "Cosa è cambiato da questa versione a quella attuale"
+msgstr "What changed from this version to the current one"
+
+#: boards/ldap_admin.py:56
+msgid "Crea l'utente al primo accesso"
+msgstr "Create the user on first sign-in"
+
+#: boards/templates/boards/list.html
+msgid "Crea lavagna"
+msgstr "Create board"
+
+#: wiki/templates/wiki/home.html
+msgid "Crea spazio"
+msgstr "Create space"
+
+#: boards/templates/boards/list.html
+msgid "Crea una copia, utile come modello"
+msgstr "Create a copy, useful as a template"
+
+#: wiki/templates/wiki/new_from_board.html
+msgid "Crea uno spazio"
+msgstr "Create a space"
+
+#: boards/views.py:245
+#, python-brace-format
+msgid "Creata «{name}»."
+msgstr "Created “{name}”."
+
+#: boards/ldap_auth.py:118
+msgid "Credenziali non accettate dal server."
+msgstr "The server did not accept the credentials."
+
+#: wiki/templates/wiki/version.html
+msgid "Cronologia"
+msgstr "History"
+
+#: wiki/templates/wiki/history.html
+#, python-format
+msgid "Cronologia di «%(title)s»"
+msgstr "History of “%(title)s”"
+
+#: boards/templates/boards/editor.html
+msgid "Cronologia versioni…"
+msgstr "Version history…"
+
+#: boards/ldap_admin.py:35
+msgid "Da dove cercare gli utenti, es. DC=ente,DC=local o OU=Utenti,DC=ente,DC=local."
+msgstr "Where to look for users, e.g. DC=company,DC=local or OU=Users,DC=company,DC=local."
+
+#: inventory/models.py:203
+msgid "Da esaminare"
+msgstr "To review"
+
+#: inventory/api.py:299
+msgid "Dai un nome all'asset."
+msgstr "Give the asset a name."
+
+#: boards/templates/boards/profile.html
+msgid "Dati personali"
+msgstr "Personal details"
+
+#: inventory/models.py:153
+msgid "Degradato"
+msgstr "Degraded"
+
+#: wiki/templates/wiki/edit.html
+msgid "Dentro la pagina"
+msgstr "Inside the page"
+
+#: wiki/templates/wiki/space_settings.html
+msgid "Descrizione"
+msgstr "Description"
+
+#: boards/templates/boards/editor.html
+msgid "Dettagli"
+msgstr "Details"
+
+#: boards/ldap_admin.py:39
+#, python-brace-format
+msgid "Deve contenere {username}. Vuoto = accesso con nome.utente o nome.utente@dominio."
+msgstr "Must contain {username}. Empty = sign-in with user.name or user.name@domain."
+
+#: boards/ldap_admin.py:83
+#, python-brace-format
+msgid "Deve contenere {{{placeholder}}}."
+msgstr "Must contain {{{placeholder}}}."
+
+#: boards/ldap_admin.py:77
+msgid "Deve iniziare con ldap:// o ldaps://."
+msgstr "Must start with ldap:// or ldaps://."
+
+#: wiki/templates/wiki/edit.html
+msgid "Differenze tra la versione salvata e il tuo testo"
+msgstr "Differences between the saved version and your text"
+
+#: inventory/models.py:177
+msgid "Dipende da"
+msgstr "Depends on"
+
+#: inventory/models.py:64
+msgid "Disegnato"
+msgstr "Drawn"
+
+#: inventory/models.py:240
+msgid "Dispositivo sconosciuto"
+msgstr "Unknown device"
+
+#: boards/ldap_admin.py:43
+msgid "Diventa il nome utente nell'app. Vuoto = sAMAccountName."
+msgstr "Becomes the user name in the app. Empty = sAMAccountName."
+
+#: wiki/templates/wiki/version.html
+msgid "Documentazione"
+msgstr "Documentation"
+
+#: boards/templates/boards/list.html
+msgid "Duplica"
+msgstr "Duplicate"
+
+#: wiki/templates/wiki/edit.html
+msgid "Elenchi"
+msgstr "Lists"
+
+#: boards/templates/boards/list.html
+msgid "Elenco"
+msgstr "List"
+
+#: boards/templates/boards/editor.html
+msgid "Elenco collegamenti (CSV)"
+msgstr "List of links (CSV)"
+
+#: boards/templates/boards/editor.html
+msgid "Elenco delle lavagne"
+msgstr "List of boards"
+
+#: wiki/templates/wiki/edit.html
+msgid "Elenco numerato"
+msgstr "Numbered list"
+
+#: wiki/templates/wiki/edit.html
+msgid "Elenco puntato"
+msgstr "Bulleted list"
+
+#: wiki/templates/wiki/page.html
+msgid "Elimina"
+msgstr "Delete"
+
+#: wiki/templates/wiki/space_settings.html
+msgid "Elimina lo spazio"
+msgstr "Delete the space"
+
+#: wiki/templates/wiki/space_settings.html
+msgid "Elimina lo spazio con tutte le pagine, gli allegati e la cronologia."
+msgstr "Deletes the space with all its pages, attachments and history."
+
+#: wiki/templates/wiki/page.html
+msgid "Elimina pagina"
+msgstr "Delete page"
+
+#: boards/views.py:75
+msgid "Eliminare comunque?"
+msgstr "Delete anyway?"
+
+#: wiki/views.py:373
+#, python-brace-format
+msgid "Eliminare la pagina «{title}», con allegati e cronologia? Le sottopagine passano alla pagina superiore."
+msgstr "Delete the page “{title}”, with its attachments and history? Its sub-pages move up one level."
+
+#: wiki/templates/wiki/page.html
+#, python-format
+msgid "Eliminare l’allegato «%(name)s»?"
+msgstr "Delete the attachment “%(name)s”?"
+
+#: boards/views.py:61
+#, python-brace-format
+msgid "Eliminare «{name}»? L’operazione non si può annullare."
+msgstr "Delete “{name}”? This cannot be undone."
+
+#: wiki/templates/wiki/space_settings.html
+msgid "Eliminazione"
+msgstr "Deletion"
+
+#: boards/forms.py:19
+msgid "Email"
+msgstr "Email"
+
+#: wiki/templates/wiki/home.html
+msgid "Es. Procedure IT, Rete sede, Manuali"
+msgstr "E.g. IT procedures, Head office network, Manuals"
+
+#: boards/templates/boards/_user_menu.html
+msgid "Esci"
+msgstr "Sign out"
+
+#: wiki/templates/wiki/edit.html
+msgid "Esci senza salvare"
+msgstr "Leave without saving"
+
+#: boards/templates/boards/list.html
+msgid "Esporta"
+msgstr "Export"
+
+#: boards/templates/boards/editor.html
+msgid "Esporta schema in PDF"
+msgstr "Export diagram as PDF"
+
+#: boards/templates/boards/editor.html
+msgid "Esporta schema in PNG"
+msgstr "Export diagram as PNG"
+
+#: boards/templates/boards/editor.html
+msgid "Esporta schema in SVG"
+msgstr "Export diagram as SVG"
+
+#: boards/templates/boards/list.html
+msgid "Esporta selezionate"
+msgstr "Export selected"
+
+#: wiki/templates/wiki/home.html
+msgid "Facoltativa"
+msgstr "Optional"
+
+#: boards/templates/boards/editor.html
+msgid "File"
+msgstr "File"
+
+#: boards/templates/boards/import.html
+msgid "File ODS"
+msgstr "ODS file"
+
+#: wiki/templates/wiki/edit.html
+#, python-brace-format
+msgid "File caricati: {n}. Il link è nel testo."
+msgstr "Files uploaded: {n}. The link is in the text."
+
+#: wiki/templates/wiki/page.html
+msgid "File da allegare"
+msgstr "Files to attach"
+
+#: boards/templates/boards/list.html
+msgid "File da importare"
+msgstr "Files to import"
+
+#: boards/ldap_admin.py:53
+msgid "File dei certificati CA (sul server dell'app)"
+msgstr "CA certificates file (on the app server)"
+
+#: boards/ldap_admin.py:48
+msgid "Filtro del gruppo (avanzato)"
+msgstr "Group filter (advanced)"
+
+#: boards/ldap_admin.py:37
+msgid "Filtro utente"
+msgstr "User filter"
+
+#: inventory/models.py:54
+msgid "Firewall"
+msgstr "Firewall"
+
+#: boards/templates/boards/import.html
+msgid "Foglio"
+msgstr "Sheet"
+
+#: boards/forms.py:54
+msgid "Formato non supportato: usa un’immagine PNG, JPEG, WebP o GIF."
+msgstr "Unsupported format: use a PNG, JPEG, WebP or GIF image."
+
+#: wiki/templates/wiki/edit.html
+msgid "Formattazione"
+msgstr "Formatting"
+
+#: boards/templates/registration/login.html
+msgid "Gli account vengono creati da un amministratore."
+msgstr "Accounts are created by an administrator."
+
+#: wiki/templates/wiki/edit.html
+msgid "Gli allegati (immagini, PDF, manuali) si aggiungono dopo il primo salvataggio: usa «Salva e continua»."
+msgstr "Attachments (images, PDFs, manuals) can be added after the first save: use “Save and continue”."
+
+#: wiki/templates/wiki/edit.html
+msgid "Grassetto"
+msgstr "Bold"
+
+#: boards/templates/boards/list.html
+msgid "Griglia"
+msgstr "Grid"
+
+#: boards/ldap_admin.py:45
+msgid "Gruppo richiesto (DN)"
+msgstr "Required group (DN)"
+
+#: wiki/templates/wiki/edit.html
+msgid "Guida rapida alla scrittura"
+msgstr "Quick writing guide"
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "Ha la precedenza sulle variabili LDAP_* del file .env."
+msgstr "It takes precedence over the LDAP_* variables in the .env file."
+
+#: inventory/api.py:63
+msgid "Hai accesso in sola lettura a questa lavagna."
+msgstr "You have read-only access to this board."
+
+#: boards/templates/boards/editor.html
+msgid "Hai accesso in sola lettura a questa lavagna: le modifiche non vengono salvate."
+msgstr "You have read-only access to this board: changes are not saved."
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "Home"
+msgstr "Home"
+
+#: inventory/api.py:228
+msgid "Host non valido."
+msgstr "Invalid host."
+
+#: boards/bulk_import.py:222
+msgid "I fogli devono avere i nomi del template: «Nodi» e «Collegamenti» (italiano) oppure «Nodes» e «Links» (inglese)."
+msgstr "The sheets must have the template’s names: “Nodi” and “Collegamenti” (Italian) or “Nodes” and “Links” (English)."
+
+#: boards/templates/boards/import.html
+msgid "I nomi dei nodi devono essere diversi tra loro e da quelli già presenti nella lavagna."
+msgstr "Node names must differ from each other and from those already on the board."
+
+#: boards/templates/boards/import.html
+msgid ""
+"I nuovi nodi vengono disposti a livelli sotto quelli già presenti (dall’alto: Internet, firewall, switch, "
+"dispositivi), senza sovrapporsi. Dopo l’importazione li sposti a mano come preferisci."
+msgstr ""
+"The new nodes are laid out in levels below the existing ones (from the top: Internet, firewall, switches, devices), "
+"without overlapping. After the import you can move them by hand."
+
+#: wiki/templates/wiki/history.html
+msgid "I salvataggi della stessa persona a pochi minuti di distanza sono raggruppati in una versione."
+msgstr "Saves by the same person a few minutes apart are grouped into one version."
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "I valori mostrati arrivano dal file .env. Salvando passano nel database e da quel momento valgono quelli."
+msgstr ""
+"The values shown come from the .env file. Saving moves them to the database, and from then on those are the ones in "
+"use."
+
+#: inventory/models.py:206
+msgid "Ignorato"
+msgstr "Ignored"
+
+#: boards/api.py:88
+msgid "Il corpo deve essere un oggetto JSON."
+msgstr "The body must be a JSON object."
+
+#: boards/api.py:86
+msgid "Il corpo non è un JSON valido."
+msgstr "The body is not valid JSON."
+
+#: boards/templates/boards/import.html
+#, python-format
+msgid ""
+"Il file ha due fogli. «%(nodes)s»: un nodo per riga. «%(links)s»: un collegamento per riga, scritto con i nomi dei "
+"nodi del primo foglio. Le intestazioni delle colonne non vanno cambiate."
+msgstr ""
+"The file has two sheets. “%(nodes)s”: one node per row. “%(links)s”: one link per row, written with the node names "
+"from the first sheet. Do not change the column headers."
+
+#: boards/templates/boards/import.html
+msgid "Il file non è stato importato"
+msgstr "The file was not imported"
+
+#: boards/bulk_import.py:153
+msgid ""
+"Il file non è un foglio di calcolo ODS valido. Scarica il template e compilalo con LibreOffice oppure con Excel, "
+"salvando in formato ODS."
+msgstr ""
+"The file is not a valid ODS spreadsheet. Download the template and fill it in with LibreOffice or Excel, saving in "
+"ODS format."
+
+#: boards/templates/boards/import.html
+msgid ""
+"Il file viene controllato per intero prima di importare qualcosa: se c’è un errore non cambia niente nella lavagna, e"
+" vedrai a quale foglio e riga correggerlo."
+msgstr ""
+"The whole file is checked before anything is imported: if there is an error nothing changes on the board, and you "
+"will see which sheet and row to fix."
+
+#: boards/templates/boards/import.html
+#, python-format
+msgid "Il file «%(filename)s» è corretto."
+msgstr "The file “%(filename)s” is correct."
+
+#: boards/views.py:341
+#, python-brace-format
+msgid "Il file è troppo grande (massimo {mb} MB)."
+msgstr "The file is too large (maximum {mb} MB)."
+
+#: boards/views.py:432
+msgid "Il file è troppo grande."
+msgstr "The file is too large."
+
+#: boards/ldap_auth.py:171
+msgid "Il filtro trova più di un utente: va reso più preciso."
+msgstr "The filter finds more than one user: make it more precise."
+
+#: boards/bulk_import.py:152
+#, python-brace-format
+msgid "Il foglio «{sheet}» ha troppe righe."
+msgstr "The sheet “{sheet}” has too many rows."
+
+#: boards/bulk_import.py:292
+#, python-brace-format
+msgid "Il foglio «{sheet}» non contiene nessun nodo."
+msgstr "The sheet “{sheet}” contains no nodes."
+
+#: boards/bulk_import.py:308
+#, python-brace-format
+msgid "Il nodo di arrivo «{name}» non è tra quelli del foglio «{sheet}»."
+msgstr "The destination node “{name}” is not among those in the sheet “{sheet}”."
+
+#: boards/bulk_import.py:308
+msgid "Il nodo di arrivo è vuoto."
+msgstr "The destination node is empty."
+
+#: boards/bulk_import.py:307
+#, python-brace-format
+msgid "Il nodo di partenza «{name}» non è tra quelli del foglio «{sheet}»."
+msgstr "The starting node “{name}” is not among those in the sheet “{sheet}”."
+
+#: boards/bulk_import.py:307
+msgid "Il nodo di partenza è vuoto."
+msgstr "The starting node is empty."
+
+#: wiki/views.py:131
+msgid "Il nodo non esiste più"
+msgstr "The node no longer exists"
+
+#: boards/bulk_import.py:267
+msgid "Il nome del nodo è vuoto."
+msgstr "The node name is empty."
+
+#: boards/bulk_import.py:180
+#, python-brace-format
+msgid "Il nome di porta «{port}» è ripetuto."
+msgstr "The port name “{port}” is repeated."
+
+#: boards/bulk_import.py:271
+#, python-brace-format
+msgid "Il nome «{name}» è già alla riga {row}."
+msgstr "The name “{name}” is already in row {row}."
+
+#: boards/bulk_import.py:269
+#, python-brace-format
+msgid "Il nome «{name}…» è troppo lungo (massimo {max} caratteri)."
+msgstr "The name “{name}…” is too long (maximum {max} characters)."
+
+#: wiki/views.py:279
+msgid "Il proprietario ha già accesso completo."
+msgstr "The owner already has full access."
+
+#: boards/ldap_auth.py:120
+msgid "Il server non risponde: controlla indirizzo, porta e rete."
+msgstr "The server does not answer: check the address, port and network."
+
+#: boards/templates/boards/profile.html
+msgid ""
+"Il tema vale su tutte le pagine, sull’editor e sul pannello di amministrazione, su qualunque browser con cui accedi. "
+"Si cambia al volo anche dal menu con il tuo nome, in alto a destra."
+msgstr ""
+"The theme applies to every page, the editor and the admin panel, on any browser you sign in with. You can also switch"
+" it instantly from the menu with your name, top right."
+
+#: wiki/templates/wiki/_diff.html
+msgid "Il testo è identico."
+msgstr "The text is identical."
+
+#: boards/bulk_import.py:278
+msgid "Il tipo «Sotto-progetto» non si importa: si collega a un’altra lavagna dall’editor."
+msgstr "The “Sub-project” type cannot be imported: it is linked to another board from the editor."
+
+#: boards/bulk_import.py:165
+#, python-brace-format
+msgid "Il tipo «{type}» non ha porte: lascia vuota la colonna delle porte."
+msgstr "The type “{type}” has no ports: leave the ports column empty."
+
+#: boards/bulk_import.py:276
+#, python-brace-format
+msgid "Il tipo è vuoto. Tipi ammessi: {types}."
+msgstr "The type is empty. Allowed types: {types}."
+
+#: boards/admin.py:153
+msgid "Il tuo utente non si può bloccare da qui."
+msgstr "Your own user cannot be blocked from here."
+
+#: wiki/templates/wiki/edit.html
+msgid "Immagine allegata alla pagina"
+msgstr "Image attached to the page"
+
+#: boards/forms.py:25
+msgid "Immagine del profilo"
+msgstr "Profile picture"
+
+#: boards/templates/boards/list.html
+msgid "Importa"
+msgstr "Import"
+
+#: boards/templates/boards/editor.html
+msgid "Importa da JSON…"
+msgstr "Import from JSON…"
+
+#: boards/templates/boards/list.html
+msgid "Importa lavagne"
+msgstr "Import boards"
+
+#: boards/templates/boards/import.html
+msgid "Importa nella lavagna"
+msgstr "Import into the board"
+
+#: boards/archive.py:221
+msgid "Importata da file"
+msgstr "Imported from file"
+
+#: boards/views.py:351
+#, python-brace-format
+msgid "Importata «{name}»."
+msgstr "Imported “{name}”."
+
+#: boards/views.py:422
+#, python-brace-format
+msgid "Importati {nodes} nodi e {links} collegamenti. Si possono annullare dalla cronologia delle versioni."
+msgstr "Imported {nodes} nodes and {links} links. They can be undone from the version history."
+
+#: inventory/models.py:66
+msgid "Importato"
+msgstr "Imported"
+
+#: boards/templates/boards/import.html
+msgid "Importazione massiva"
+msgstr "Bulk import"
+
+#: boards/bulk_import.py:494
+#, python-brace-format
+msgid "Importazione massiva da file: {nodes} nodi, {links} collegamenti"
+msgstr "Bulk import from file: {nodes} nodes, {links} links"
+
+#: boards/templates/boards/editor.html
+msgid "Importazione massiva…"
+msgstr "Bulk import…"
+
+#: boards/views.py:347
+#, python-brace-format
+msgid "Importazione non riuscita, non è stato creato nulla. {problem}"
+msgstr "Import failed, nothing was created. {problem}"
+
+#: wiki/templates/wiki/space_settings.html
+msgid "Impostazioni"
+msgstr "Settings"
+
+#: wiki/templates/wiki/space_settings.html
+msgid "Impostazioni dello spazio"
+msgstr "Space settings"
+
+#: wiki/templates/wiki/edit.html
+msgid "Indice dei titoli della pagina"
+msgstr "Table of contents of the page"
+
+#: boards/templates/boards/profile.html
+msgid "Indietro"
+msgstr "Back"
+
+#: boards/ldap_admin.py:21
+msgid "Indirizzo del server"
+msgstr "Server address"
+
+#: boards/templates/boards/editor.html
+msgid "Ingrandisci"
+msgstr "Zoom in"
+
+#: inventory/models.py:68
+msgid "Inserito a mano"
+msgstr "Added by hand"
+
+#: inventory/apps.py:8
+msgid "Inventario"
+msgstr "Inventory"
+
+#: boards/templates/boards/editor.html
+msgid "Inventario (CSV per Excel)"
+msgstr "Inventory (CSV for Excel)"
+
+#: boards/ldap_admin.py:27
+msgid "L'account con cui l'app cerca gli utenti. Vuoto = ricerca anonima (di solito Active Directory la rifiuta)."
+msgstr "The account the app uses to look up users. Empty = anonymous search (Active Directory usually refuses it)."
+
+#: inventory/api.py:231
+msgid "L'host deve essere un asset della stessa lavagna."
+msgstr "The host must be an asset of the same board."
+
+#: inventory/api.py:50
+msgid "L'inventario è disponibile solo per gli schemi di rete."
+msgstr "The inventory is available for network diagrams only."
+
+#: boards/bulk_import.py:243
+#, python-brace-format
+msgid "La colonna {col} non è prevista dal template."
+msgstr "Column {col} is not part of the template."
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "La configurazione è quella salvata qui"
+msgstr "The configuration is the one saved here"
+
+#: inventory/api.py:443
+msgid "La destinazione deve essere un altro asset della stessa lavagna."
+msgstr "The target must be another asset of the same board."
+
+#: boards/bulk_import.py:487
+msgid "La lavagna avrebbe troppi elementi."
+msgstr "The board would have too many items."
+
+#: boards/api.py:158
+msgid "La lavagna è stata modificata da qualcun altro."
+msgstr "The board has been modified by someone else."
+
+#: boards/api.py:80
+msgid "La lavagna è troppo grande."
+msgstr "The board is too large."
+
+#: boards/templates/boards/editor.html
+msgid "La lavagna è vuota. Aggiungi una sorgente, un job o un repository dal pannello a sinistra."
+msgstr "The board is empty. Add a source, a job or a repository from the panel on the left."
+
+#: wiki/templates/wiki/new_from_board.html
+#, python-format
+msgid "La pagina avrà un link a «%(name)s». Scegli lo spazio in cui crearla."
+msgstr "The page will link to “%(name)s”. Choose the space to create it in."
+
+#: wiki/templates/wiki/page.html
+msgid "La pagina è vuota."
+msgstr "The page is empty."
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid ""
+"La password dell'account di servizio salvata non si riesce più a leggere (è cambiata la chiave segreta dell'app). "
+"Inseriscila di nuovo."
+msgstr "The saved service account password can no longer be read (the app's secret key has changed). Enter it again."
+
+#: boards/ldap_auth.py:183
+msgid "La password è accettata dal server."
+msgstr "The server accepts the password."
+
+#: inventory/api.py:154
+msgid "La porta va da 1 a 65535."
+msgstr "The port goes from 1 to 65535."
+
+#: boards/bulk_import.py:201
+#, python-brace-format
+msgid "La porta «{port}» non esiste su «{node}» (porte disponibili: {available})."
+msgstr "The port “{port}” does not exist on “{node}” (available ports: {available})."
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid ""
+"La prova usa i valori che vedi qui, anche se non sono ancora salvati, e non crea utenti. Con un utente di prova "
+"controlla anche il filtro e il gruppo."
+msgstr ""
+"The test uses the values you see here, even if they are not saved yet, and does not create users. With a test user it"
+" also checks the filter and the group."
+
+#: boards/templates/boards/editor.html
+msgid "Lavagna"
+msgstr "Board"
+
+#: boards/templates/boards/editor.html
+msgid "Lavagna dello schema dei backup"
+msgstr "Backup diagram board"
+
+#: boards/archive.py:155
+msgid "Lavagna importata"
+msgstr "Imported board"
+
+#: wiki/views.py:124
+msgid "Lavagna inesistente o non accessibile"
+msgstr "Board missing or not accessible"
+
+#: inventory/api.py:48
+msgid "Lavagna non trovata."
+msgstr "Board not found."
+
+#: boards/views.py:235
+#, python-brace-format
+msgid "Lavagna «{name}» eliminata."
+msgstr "Board “{name}” deleted."
+
+#: wiki/templates/wiki/edit.html
+msgid "Lavagne"
+msgstr "Boards"
+
+#: wiki/templates/wiki/page.html
+msgid "Lavagne collegate"
+msgstr "Linked boards"
+
+#: boards/ldap_admin.py:88
+#, python-brace-format
+msgid "Le parentesi graffe non sono valide: l'unico segnaposto ammesso è {{{placeholder}}}."
+msgstr "The curly braces are not valid: the only placeholder allowed is {{{placeholder}}}."
+
+#: boards/bulk_import.py:173
+#, python-brace-format
+msgid "Le porte devono essere un numero tra {min} e {max}, oppure un elenco di nomi separati da virgola."
+msgstr "Ports must be a number between {min} and {max}, or a comma-separated list of names."
+
+#: boards/templates/boards/list.html
+msgid "Le tue lavagne"
+msgstr "Your boards"
+
+#: boards/ldap_auth.py:151
+msgid "Lettura della base di ricerca"
+msgstr "Reading the search base"
+
+#: boards/templates/boards/_user_menu.html
+msgid "Licenza AGPL-3.0: il codice di questa installazione"
+msgstr "AGPL-3.0 license: the code of this installation"
+
+#: boards/forms.py:22
+msgid "Lingua dell’interfaccia"
+msgstr "Interface language"
+
+#: wiki/templates/wiki/edit.html
+msgid "Link a un file allegato"
+msgstr "Link to an attached file"
+
+#: wiki/templates/wiki/edit.html
+msgid "Link a una lavagna"
+msgstr "Link to a board"
+
+#: wiki/templates/wiki/edit.html
+msgid ""
+"Link a una lavagna o a un suo nodo. Scrivendo [[board: compaiono le lavagne da scegliere, e dopo il # i loro nodi: "
+"l’ID si inserisce da solo. L’ID del nodo è anche nel suo pannello sulla lavagna."
+msgstr ""
+"Link to a board or to one of its nodes. Type [[board: to get a list of boards, and after the # their nodes: the ID is"
+" filled in for you. A node’s ID is also shown in its panel on the board."
+
+#: wiki/templates/wiki/edit.html
+msgid "Link a una pagina dello stesso spazio (se non esiste, si crea dal link)"
+msgstr "Link to a page of the same space (if it does not exist, create it from the link)"
+
+#: wiki/templates/wiki/edit.html
+msgid "Link a un’altra pagina"
+msgstr "Link to another page"
+
+#: wiki/templates/wiki/space.html
+msgid "Lo spazio è vuoto."
+msgstr "The space is empty."
+
+#: wiki/templates/wiki/space.html
+msgid "Lo spazio è vuoto: crea la prima pagina con «Nuova pagina»."
+msgstr "The space is empty: create the first page with “New page”."
+
+#: boards/admin.py:130
+msgid "Locale"
+msgstr "Local"
+
+#: boards/admin.py:99
+msgid "Locale (con password)"
+msgstr "Local (with password)"
+
+#: wiki/templates/wiki/edit.html
+msgid "L’anteprima compare qui mentre scrivi."
+msgstr "The preview appears here as you type."
+
+#: boards/views.py:412
+msgid "L’anteprima è scaduta: carica di nuovo il file."
+msgstr "The preview has expired: upload the file again."
+
+#: boards/forms.py:51
+#, python-brace-format
+msgid "L’immagine è troppo grande (massimo {size} MB)."
+msgstr "The image is too large ({size} MB at most)."
+
+#: boards/views.py:76
+msgid "L’operazione non si può annullare."
+msgstr "This cannot be undone."
+
+#: inventory/models.py:85
+msgid "MAC"
+msgstr "MAC"
+
+#: inventory/api.py:193
+msgid "MAC non valido (es. 00:1A:2B:3C:4D:5E)."
+msgstr "Invalid MAC (e.g. 00:1A:2B:3C:4D:5E)."
+
+#: inventory/models.py:49
+msgid "Macchina virtuale"
+msgstr "Virtual machine"
+
+#: boards/templates/boards/_user_menu.html
+msgid "Menu utente"
+msgstr "User menu"
+
+#: wiki/templates/wiki/page.html
+msgid "Modifica"
+msgstr "Edit"
+
+#: wiki/templates/wiki/edit.html
+msgid "Modifica pagina"
+msgstr "Edit page"
+
+#: wiki/templates/wiki/space.html
+msgid "Modificate di recente"
+msgstr "Recently changed"
+
+#: inventory/models.py:243
+msgid "Modificato"
+msgstr "Changed"
+
+#: boards/templates/boards/list.html
+msgid "Modo di visualizzazione"
+msgstr "View mode"
+
+#: inventory/models.py:205
+msgid "Nascosto"
+msgstr "Hidden"
+
+#: boards/templates/boards/import.html
+msgid "Nei collegamenti la porta è il suo numero o il suo nome. Per un nodo senza porte, la porta resta vuota."
+msgstr "In links, a port is its number or its name. For a node without ports, the port stays empty."
+
+#: boards/bulk_import.py:226
+#, python-brace-format
+msgid "Nel file mancano i fogli: {missing}. Fogli trovati: {found}."
+msgstr "The file is missing these sheets: {missing}. Sheets found: {found}."
+
+#: inventory/models.py:204
+msgid "Nell'inventario"
+msgstr "In the inventory"
+
+#: boards/bulk_import.py:273
+#, python-brace-format
+msgid "Nella lavagna c’è già un nodo con il nome «{name}»."
+msgstr "The board already has a node named “{name}”."
+
+#: wiki/templates/wiki/page.html
+msgid "Nessun allegato."
+msgstr "No attachments."
+
+#: wiki/templates/wiki/edit.html
+msgid "Nessun nodo trovato."
+msgstr "No node found."
+
+#: boards/templates/boards/list.html
+msgid "Nessun tipo selezionato: accendi «Schema dei backup» o «Schema di rete» per vedere le lavagne."
+msgstr "No type selected: turn on “Backup diagram” or “Network diagram” to see your boards."
+
+#: boards/ldap_auth.py:165
+msgid "Nessun utente trovato: controlla il filtro utente e la base di ricerca."
+msgstr "No user found: check the user filter and the search base."
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "Nessuna configurazione: compila i campi e salva per attivare l'accesso con Active Directory."
+msgstr "No configuration yet: fill in the fields and save to enable Active Directory sign-in."
+
+#: boards/templates/boards/list.html
+msgid "Nessuna lavagna del tipo selezionato."
+msgstr "No boards of the selected type."
+
+#: wiki/templates/wiki/edit.html
+msgid "Nessuna lavagna trovata."
+msgstr "No board found."
+
+#: wiki/templates/wiki/home.html
+msgid "Nessuna pagina contiene questo testo."
+msgstr "No page contains this text."
+
+#: wiki/templates/wiki/_sidebar.html
+msgid "Nessuna pagina."
+msgstr "No pages."
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "Nessuna password salvata."
+msgstr "No password saved."
+
+#: wiki/templates/wiki/edit.html
+#, python-brace-format
+msgid "Nodi di «{board}» — oppure chiudi con ]] per tutta la lavagna"
+msgstr "Nodes of “{board}” — or close with ]] for the whole board"
+
+#: wiki/templates/wiki/space_settings.html
+msgid "Nome"
+msgstr "First name"
+
+#: boards/templates/boards/editor.html
+msgid "Nome della lavagna"
+msgstr "Board name"
+
+#: boards/templates/boards/list.html
+msgid "Nome della nuova lavagna"
+msgstr "Name of the new board"
+
+#: wiki/templates/wiki/share.html
+msgid "Nome utente"
+msgstr "Username"
+
+#: boards/templates/registration/login.html
+msgid "Nome utente o password non corretti."
+msgstr "Incorrect username or password."
+
+#: boards/models.py:272
+#, python-brace-format
+msgid "Non hai accesso alla lavagna «{id}»."
+msgstr "You do not have access to the board “{id}”."
+
+#: boards/templates/boards/list.html
+msgid "Non hai ancora nessuna lavagna: creane una con «Nuova lavagna»."
+msgstr "You have no boards yet: create one with “New board”."
+
+#: wiki/templates/wiki/home.html
+msgid "Non hai ancora nessuno spazio: creane uno con «Nuovo spazio», poi aggiungi le pagine."
+msgstr "You have no spaces yet: create one with “New space”, then add pages."
+
+#: wiki/templates/wiki/new_from_board.html
+msgid "Non hai ancora uno spazio in cui scrivere."
+msgstr "You do not have a space to write in yet."
+
+#: boards/templates/boards/share.html
+msgid "Non l’hai ancora condivisa con nessuno."
+msgstr "You have not shared it with anyone yet."
+
+#: wiki/templates/wiki/share.html
+msgid "Non l’hai ancora condiviso con nessuno."
+msgstr "You have not shared it with anyone yet."
+
+#: inventory/models.py:33
+msgid "Non monitorato"
+msgstr "Not monitored"
+
+#: boards/mirror.py:374
+#, python-brace-format
+msgid "Non più sotto-progetto di «{name}»"
+msgstr "No longer a sub-project of “{name}”"
+
+#: inventory/models.py:154
+msgid "Non raggiungibile"
+msgstr "Unreachable"
+
+#: boards/admin.py:156
+msgid "Non si può bloccare l'ultimo amministratore attivo."
+msgstr "The last active administrator cannot be blocked."
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "Non viene mai mostrata."
+msgstr "It is never shown."
+
+#: boards/mirror.py:400
+msgid "Non è più un sotto-progetto"
+msgstr "No longer a sub-project"
+
+#: wiki/templates/wiki/edit.html
+msgid "Nota di avviso"
+msgstr "Warning box"
+
+#: boards/templates/boards/list.html
+msgid "Nuova lavagna"
+msgstr "New board"
+
+#: boards/templates/boards/editor.html
+msgid "Nuova lavagna vuota"
+msgstr "New empty board"
+
+#: wiki/templates/wiki/space.html
+msgid "Nuova pagina"
+msgstr "New page"
+
+#: wiki/templates/wiki/new_from_board.html
+msgid "Nuova pagina di documentazione"
+msgstr "New documentation page"
+
+#: wiki/templates/wiki/home.html
+msgid "Nuovo spazio"
+msgstr "New space"
+
+#: boards/ldap_admin.py:74
+msgid "Obbligatorio."
+msgstr "Required."
+
+#: boards/ldap_auth.py:167
+msgid "Oppure l'utente non appartiene al gruppo richiesto."
+msgstr "Or the user is not in the required group."
+
+#: boards/templates/boards/profile.html
+msgid "PNG, JPEG, WebP o GIF, al massimo 1 MB. Viene ritagliata a quadrato e ridotta a 256 pixel. Salva per confermare."
+msgstr "PNG, JPEG, WebP or GIF, 1 MB at most. It is cropped to a square and reduced to 256 pixels. Save to confirm."
+
+#: wiki/views.py:111
+msgid "Pagina da creare"
+msgstr "Page to be created"
+
+#: wiki/views.py:112
+msgid "Pagina inesistente"
+msgstr "Page does not exist"
+
+#: wiki/views.py:418
+msgid "Pagina salvata."
+msgstr "Page saved."
+
+#: wiki/views.py:435
+#, python-brace-format
+msgid "Pagina «{title}» eliminata."
+msgstr "Page “{title}” deleted."
+
+#: wiki/templates/wiki/space.html
+msgid "Pagine"
+msgstr "Pages"
+
+#: wiki/templates/wiki/_sidebar.html
+msgid "Pagine dello spazio"
+msgstr "Pages of the space"
+
+#: inventory/api.py:519
+msgid "Parametri non validi."
+msgstr "Invalid parameters."
+
+#: boards/templates/boards/editor.html
+msgid "Parti da vuoto"
+msgstr "Start from scratch"
+
+#: boards/templates/registration/login.html
+msgid "Password"
+msgstr "Password"
+
+#: boards/ldap_admin.py:29
+msgid "Password dell'account di servizio"
+msgstr "Service account password"
+
+#: boards/ldap_admin.py:61
+msgid "Password dell'utente di prova (facoltativa)"
+msgstr "Test user's password (optional)"
+
+#: wiki/templates/wiki/version.html
+msgid "Percorso"
+msgstr "Path"
+
+#: boards/ldap_admin.py:54
+msgid "Percorso di un file .pem con la CA aziendale, se il certificato non è di una CA pubblica."
+msgstr "Path to a .pem file with the company CA, if the certificate is not from a public CA."
+
+#: boards/templates/boards/editor.html
+msgid "Percorso nella gerarchia"
+msgstr "Path in the hierarchy"
+
+#: wiki/templates/wiki/share.html
+msgid "Persone con accesso"
+msgstr "People with access"
+
+#: boards/templates/boards/import.html
+msgid ""
+"Porte: un numero (per esempio 24) oppure un elenco di nomi separati da virgola (per esempio Gi1/0/1, Gi1/0/2). Se la "
+"lasci vuota si usa il numero predefinito del tipo. I nodi senza porte (per esempio i client) la lasciano vuota."
+msgstr ""
+"Ports: a number (for example 24) or a comma-separated list of names (for example Gi1/0/1, Gi1/0/2). If left empty, "
+"the type’s default number is used. Nodes without ports (for example clients) leave it empty."
+
+#: boards/templates/boards/profile.html
+msgid "Preferenze"
+msgstr "Preferences"
+
+#: boards/views.py:266
+msgid "Preferenze salvate."
+msgstr "Preferences saved."
+
+#: boards/templates/boards/import.html
+msgid "Problema"
+msgstr "Problem"
+
+#: boards/ldap_auth.py:122
+msgid "Problema di TLS o del certificato."
+msgstr "TLS or certificate problem."
+
+#: boards/templates/boards/profile.html
+msgid "Profilo"
+msgstr "Profile"
+
+#: boards/templates/boards/_user_menu.html
+msgid "Profilo e impostazioni"
+msgstr "Profile and settings"
+
+#: boards/templates/boards/_user_menu.html
+msgid "Profilo, tema e uscita"
+msgstr "Profile, theme and sign out"
+
+#: boards/templates/boards/_user_menu.html
+msgid "Proprietario"
+msgstr "Owner"
+
+#: boards/templates/boards/share.html
+#, python-format
+msgid ""
+"Proprietario: %(owner)s. Chi ha il ruolo «modifica» può cambiare la lavagna, chi ha «sola lettura» può solo "
+"consultarla. Solo tu puoi eliminarla o cambiare la condivisione."
+msgstr ""
+"Owner: %(owner)s. People with the “edit” role can change the board, those with “read-only” can only view it. Only you"
+" can delete it or change the sharing."
+
+#: wiki/templates/wiki/share.html
+#, python-format
+msgid ""
+"Proprietario: %(owner)s. Chi ha il ruolo «modifica» può scrivere pagine e caricare allegati, chi ha «sola lettura» "
+"può solo consultarle. Solo tu puoi eliminare lo spazio o cambiare la condivisione."
+msgstr ""
+"Owner: %(owner)s. People with the “edit” role can write pages and upload attachments, people with “read only” can "
+"only read them. Only you can delete the space or change the sharing."
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "Prova la connessione"
+msgstr "Test the connection"
+
+#: wiki/templates/wiki/edit.html
+#, python-format
+msgid "Puoi anche incollare o trascinare un’immagine nel testo. Massimo %(mb)s MB per file."
+msgstr "You can also paste or drop an image into the text. At most %(mb)s MB per file."
+
+#: wiki/views.py:412
+msgid ""
+"Qualcun altro ha salvato la pagina mentre la modificavi. Il tuo testo è qui sotto, con le differenze: se salvi, "
+"diventa la nuova versione."
+msgstr ""
+"Someone else saved the page while you were editing it. Your text is below, with the differences: if you save, it "
+"becomes the new version."
+
+#: boards/api.py:154
+msgid "Quella lavagna è appena stata collegata altrove: riprova."
+msgstr "That board has just been linked elsewhere: try again."
+
+#: boards/templates/boards/editor.html
+msgid "Questa lavagna è stata modificata altrove dopo che l’hai aperta. Scegli quale versione tenere."
+msgstr "This board was modified elsewhere after you opened it. Choose which version to keep."
+
+#: boards/templates/boards/editor.html
+msgid "Questa è una lavagna di esempio. Modificala oppure parti da zero."
+msgstr "This is an example board. Edit it or start from scratch."
+
+#: boards/bulk_import.py:330
+#, python-brace-format
+msgid "Questo collegamento è già alla riga {row}."
+msgstr "This link is already in row {row}."
+
+#: boards/admin.py:172
+msgid "Questo utente non si può bloccare: è l'amministratore in uso o l'ultimo attivo."
+msgstr "This user cannot be blocked: it is the administrator in use or the last active one."
+
+#: boards/bulk_import.py:147
+msgid ""
+"Questo è un file Excel (.xlsx). Apri il template ODS, compilalo e salvalo come ODS (in Excel: File → Salva con nome →"
+" OpenDocument Spreadsheet)."
+msgstr ""
+"This is an Excel file (.xlsx). Open the ODS template, fill it in and save it as ODS (in Excel: File → Save As → "
+"OpenDocument Spreadsheet)."
+
+#: inventory/api.py:457
+msgid "Relazione non trovata."
+msgstr "Relation not found."
+
+#: wiki/templates/wiki/page.html
+msgid "Revisione"
+msgstr "Revision"
+
+#: boards/templates/boards/editor.html
+msgid "Ricarica quella del server"
+msgstr "Reload the server’s version"
+
+#: boards/ldap_auth.py:159
+msgid "Ricerca dell'utente di prova"
+msgstr "Looking up the test user"
+
+#: boards/templates/boards/editor.html
+msgid "Riduci"
+msgstr "Zoom out"
+
+#: wiki/views.py:321
+#, python-brace-format
+msgid "Riferimento: [[{target}]]"
+msgstr "Reference: [[{target}]]"
+
+#: boards/templates/boards/import.html
+msgid "Riga"
+msgstr "Row"
+
+#: wiki/templates/wiki/edit.html
+msgid ""
+"Righe con «−»: solo nella versione salvata da altri. Righe con «+»: solo nel tuo testo. Integra quello che serve qui "
+"sotto e salva: il tuo testo diventerà la nuova versione."
+msgstr ""
+"Lines with “−”: only in the version saved by someone else. Lines with “+”: only in your text. Merge what you need "
+"below and save: your text will become the new version."
+
+#: inventory/models.py:242
+msgid "Rimosso"
+msgstr "Removed"
+
+#: wiki/templates/wiki/share.html
+msgid "Rimuovi"
+msgstr "Remove"
+
+#: boards/ldap_admin.py:31
+msgid "Rimuovi la password salvata"
+msgstr "Remove the saved password"
+
+#: boards/forms.py:28
+msgid "Rimuovi l’immagine"
+msgstr "Remove the picture"
+
+#: boards/templates/boards/editor.html
+msgid "Ripeti"
+msgstr "Redo"
+
+#: boards/templates/boards/editor.html
+msgid "Ripeti (Ctrl+Y)"
+msgstr "Redo (Ctrl+Y)"
+
+#: wiki/templates/wiki/version.html
+msgid "Ripristina questa versione"
+msgstr "Restore this version"
+
+#: wiki/templates/wiki/version.html
+msgid "Ripristinare questa versione? Il testo attuale resta nella cronologia."
+msgstr "Restore this version? The current text stays in the history."
+
+#: wiki/views.py:495
+#, python-brace-format
+msgid "Ripristinata la versione r{rev}."
+msgstr "Version r{rev} restored."
+
+#: boards/api.py:233
+#, python-brace-format
+msgid "Ripristino della versione del {when}"
+msgstr "Restore of the version from {when}"
+
+#: wiki/views.py:493
+#, python-brace-format
+msgid "Ripristino di r{rev}"
+msgstr "Restore of r{rev}"
+
+#: wiki/templates/wiki/edit.html
+msgid "Riquadro di avviso (note, tip, warning, danger)"
+msgstr "Warning box (note, tip, warning, danger)"
+
+#: inventory/models.py:53
+msgid "Router"
+msgstr "Router"
+
+#: wiki/templates/wiki/share.html
+msgid "Ruolo"
+msgstr "Role"
+
+#: wiki/views.py:291
+msgid "Ruolo aggiornato."
+msgstr "Role updated."
+
+#: wiki/templates/wiki/share.html
+#, python-format
+msgid "Ruolo di %(username)s"
+msgstr "Role of %(username)s"
+
+#: wiki/views.py:275
+msgid "Ruolo non valido."
+msgstr "Invalid role."
+
+#: boards/forms.py:21
+msgid "Ruolo o mansione"
+msgstr "Role or job title"
+
+#: wiki/templates/wiki/space_settings.html
+msgid "Salva"
+msgstr "Save"
+
+#: boards/templates/boards/editor.html
+msgid "Salva come JSON"
+msgstr "Save as JSON"
+
+#: wiki/templates/wiki/edit.html
+msgid "Salva e continua"
+msgstr "Save and continue"
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "Salva la configurazione"
+msgstr "Save the configuration"
+
+#: boards/admin.py:161
+msgid "Sblocca gli utenti selezionati"
+msgstr "Unblock the selected users"
+
+#: boards/templates/boards/editor.html
+msgid "Scansione"
+msgstr "Scan"
+
+#: boards/templates/boards/editor.html
+msgid "Scansione di rete"
+msgstr "Network scan"
+
+#: boards/templates/boards/import.html
+msgid "Scarica il template"
+msgstr "Download the template"
+
+#: boards/templates/boards/list.html
+msgid "Scarica la lavagna come file .brd"
+msgstr "Download the board as a .brd file"
+
+#: wiki/views.py:525
+msgid "Scegli almeno un file da caricare."
+msgstr "Choose at least one file to upload."
+
+#: boards/views.py:429
+msgid "Scegli il file ODS da caricare."
+msgstr "Choose the ODS file to upload."
+
+#: boards/views.py:337
+msgid "Scegli il file da importare (.brd o .zip)."
+msgstr "Choose the file to import (.brd or .zip)."
+
+#: boards/views.py:87
+msgid "Scegli il tipo di lavagna: schema dei backup o schema di rete."
+msgstr "Choose the board type: backup diagram or network diagram."
+
+#: boards/bulk_import.py:123
+msgid "Scegli un nodo definito nel primo foglio."
+msgstr "Choose a node defined in the first sheet."
+
+#: boards/bulk_import.py:120
+#, python-brace-format
+msgid "Scegli un tipo dall’elenco: {types}."
+msgstr "Choose a type from the list: {types}."
+
+#: boards/models.py:42
+msgid "Schema dei backup"
+msgstr "Backup diagram"
+
+#: boards/models.py:43
+msgid "Schema di rete"
+msgstr "Network diagram"
+
+#: boards/templates/boards/editor.html
+msgid "Schema logico dei backup aziendali: nodi, collegamenti e calendario dei job."
+msgstr "Logical diagram of company backups: nodes, links and the job calendar."
+
+#: inventory/models.py:155
+msgid "Sconosciuto"
+msgstr "Unknown"
+
+#: inventory/models.py:65
+msgid "Scoperto"
+msgstr "Discovered"
+
+#: wiki/templates/wiki/edit.html
+msgid "Scrivi"
+msgstr "Write"
+
+#: wiki/views.py:238
+msgid "Scrivi il nome dello spazio."
+msgstr "Enter the name of the space."
+
+#: wiki/views.py:334
+msgid "Scrivi il titolo della pagina."
+msgstr "Enter the title of the page."
+
+#: wiki/templates/wiki/page.html
+msgid "Scrivila adesso."
+msgstr "Write it now."
+
+#: boards/templates/boards/_user_menu.html
+msgid "Scuro"
+msgstr "Dark"
+
+#: boards/ldap_admin.py:46
+msgid "Se indicato entrano solo i membri di questo gruppo (in Active Directory anche tramite gruppi annidati)."
+msgstr "If set, only members of this group can sign in (in Active Directory also through nested groups)."
+
+#: boards/ldap_admin.py:57
+msgid "Se spento, entrano solo gli utenti già creati dal pannello."
+msgstr "If off, only users already created from the panel can sign in."
+
+#: boards/views.py:315
+msgid "Seleziona almeno una lavagna da esportare."
+msgstr "Select at least one board to export."
+
+#: boards/templates/boards/list.html
+msgid "Seleziona tutte"
+msgstr "Select all"
+
+#: boards/templates/boards/list.html
+#, python-format
+msgid "Seleziona «%(name)s»"
+msgstr "Select “%(name)s”"
+
+#: wiki/templates/wiki/edit.html
+msgid "Senza nome"
+msgstr "Unnamed"
+
+#: boards/ldap_admin.py:63
+msgid "Serve a provare anche l'accesso completo. Non viene salvata."
+msgstr "Lets you test the full sign-in too. It is not saved."
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "Server"
+msgstr "Server"
+
+#: inventory/models.py:48
+msgid "Server fisico"
+msgstr "Physical server"
+
+#: inventory/models.py:51
+msgid "Servizio"
+msgstr "Service"
+
+#: boards/api.py:44
+msgid "Sessione scaduta: accedi di nuovo."
+msgstr "Session expired: sign in again."
+
+#: boards/templates/boards/base.html
+msgid "Sezioni"
+msgstr "Sections"
+
+#: boards/templates/boards/_user_menu.html
+msgid "Sola lettura"
+msgstr "Read-only"
+
+#: boards/ldap_admin.py:49
+#, python-brace-format
+msgid "Solo per directory diverse da Active Directory. Deve contenere {group}."
+msgstr "Only for directories other than Active Directory. Must contain {group}."
+
+#: boards/templates/boards/list.html
+msgid "Sorgenti, job, repository e copie: il flusso dei backup e il calendario."
+msgstr "Sources, jobs, repositories and copies: the backup flow and the calendar."
+
+#: wiki/templates/wiki/page.html
+msgid "Sottopagina"
+msgstr "Sub-page"
+
+#: wiki/templates/wiki/page.html
+msgid "Sottopagine"
+msgstr "Sub-pages"
+
+#: wiki/templates/wiki/edit.html
+msgid "Sottotitolo"
+msgstr "Subheading"
+
+#: boards/templates/boards/editor.html
+msgid "Sovrascrivi con la mia"
+msgstr "Overwrite with mine"
+
+#: wiki/templates/wiki/home.html
+msgid "Spazi"
+msgstr "Spaces"
+
+#: wiki/templates/wiki/new_from_board.html
+msgid "Spazio"
+msgstr "Space"
+
+#: wiki/views.py:242
+msgid "Spazio aggiornato."
+msgstr "Space updated."
+
+#: wiki/views.py:258
+#, python-brace-format
+msgid "Spazio «{name}» eliminato."
+msgstr "Space “{name}” deleted."
+
+#: boards/admin.py:143
+msgid "Staff"
+msgstr "Staff"
+
+#: wiki/templates/wiki/page.html
+msgid "Stampa / PDF"
+msgstr "Print / PDF"
+
+#: boards/models.py:422
+msgid "StartTLS"
+msgstr "StartTLS"
+
+#: boards/templates/boards/base.html
+msgid "Stato della rete"
+msgstr "Network status"
+
+#: wiki/templates/wiki/edit.html
+msgid "Stili del testo"
+msgstr "Text styles"
+
+#: wiki/templates/wiki/edit.html
+msgid "Suggerimenti non disponibili."
+msgstr "Suggestions unavailable."
+
+#: inventory/api.py:220
+msgid "Sulla lavagna può stare dentro a un server, a una macchina virtuale o a un container che lo accetti."
+msgstr "On the board it can only go inside a server, a virtual machine or a container that accepts it."
+
+#: inventory/models.py:52
+msgid "Switch"
+msgstr "Switch"
+
+#: boards/templates/boards/list.html
+msgid "Switch, firewall, VLAN e zone: l’infrastruttura di rete e le connessioni."
+msgstr "Switches, firewalls, VLANs and zones: the network infrastructure and its connections."
+
+#: wiki/templates/wiki/edit.html
+msgid "Tabella"
+msgstr "Table"
+
+#: inventory/api.py:134
+#, python-brace-format
+msgid "Tag non valido: «{tag}»."
+msgstr "Invalid tag: “{tag}”."
+
+#: boards/forms.py:20
+msgid "Telefono"
+msgstr "Phone"
+
+#: boards/templates/boards/_user_menu.html
+msgid "Tema"
+msgstr "Theme"
+
+#: boards/templates/boards/import.html
+msgid "Template con un esempio (.ods)"
+msgstr "Template with an example (.ods)"
+
+#: boards/templates/boards/import.html
+msgid "Template vuoto (.ods)"
+msgstr "Empty template (.ods)"
+
+#: wiki/templates/wiki/edit.html
+msgid "Testo della pagina (Markdown)"
+msgstr "Page text (Markdown)"
+
+#: wiki/templates/wiki/version.html
+msgid "Testo di questa versione"
+msgstr "Text of this version"
+
+#: boards/templates/boards/import.html
+#, python-format
+msgid "Tipi ammessi: %(types)s."
+msgstr "Allowed types: %(types)s."
+
+#: boards/templates/boards/list.html
+msgid "Tipi di lavagna da mostrare"
+msgstr "Board types to show"
+
+#: boards/templates/boards/list.html
+msgid "Tipo di lavagna"
+msgstr "Board type"
+
+#: inventory/api.py:446
+msgid "Tipo di relazione non valido."
+msgstr "Invalid relation type."
+
+#: boards/bulk_import.py:280
+#, python-brace-format
+msgid "Tipo «{type}» non riconosciuto. Tipi ammessi: {types}."
+msgstr "Type “{type}” not recognised. Allowed types: {types}."
+
+#: wiki/templates/wiki/edit.html
+msgid "Titolo"
+msgstr "Title"
+
+#: wiki/templates/wiki/edit.html
+msgid "Titolo di sezione"
+msgstr "Section heading"
+
+#: wiki/templates/wiki/edit.html
+msgid "Titolo di sezione (### per un livello sotto)"
+msgstr "Section heading (### for one level down)"
+
+#: wiki/templates/wiki/edit.html
+msgid "Titolo pagina"
+msgstr "Page title"
+
+#: wiki/templates/wiki/version.html
+#, python-format
+msgid "Titolo: «%(old)s» → «%(new)s»"
+msgstr "Title: “%(old)s” → “%(new)s”"
+
+#: boards/templates/admin/base_site.html
+msgid "Torna alle lavagne"
+msgstr "Back to the boards"
+
+#: boards/templates/boards/editor.html
+msgid "Torna all’elenco delle lavagne"
+msgstr "Back to the list of boards"
+
+#: boards/archive.py:171
+#, python-brace-format
+msgid "Troppe lavagne in un’importazione (massimo {n})."
+msgstr "Too many boards in one import (maximum {n})."
+
+#: boards/bulk_import.py:339
+#, python-brace-format
+msgid "Troppi collegamenti: il file ne ha {n} e la lavagna ne avrebbe {total} (massimo {max})."
+msgstr "Too many links: the file has {n} and the board would have {total} (maximum {max})."
+
+#: boards/api.py:100
+#, python-brace-format
+msgid "Troppi elementi in `data.{key}` (massimo {limit})."
+msgstr "Too many items in `data.{key}` (maximum {limit})."
+
+#: boards/bulk_import.py:336
+#, python-brace-format
+msgid "Troppi nodi: il file ne ha {n} e la lavagna ne avrebbe {total} (massimo {max})."
+msgstr "Too many nodes: the file has {n} and the board would have {total} (maximum {max})."
+
+#: inventory/api.py:235
+msgid "Un asset non può essere ospitato da se stesso o da ciò che ospita."
+msgstr "An asset cannot be hosted by itself or by what it hosts."
+
+#: boards/bulk_import.py:324
+msgid "Un collegamento non può unire un nodo a se stesso."
+msgstr "A link cannot connect a node to itself."
+
+#: boards/templates/boards/list.html
+msgid ""
+"Un file .brd per lavagna, oppure uno .zip esportato con più lavagne (vanno bene anche più file insieme). Le lavagne "
+"importate sono nuove e sono tue; i sotto-progetti tra lavagne importate insieme restano collegati."
+msgstr ""
+"One .brd file per board, or a .zip exported with several boards (several files at once are fine too). Imported boards"
+" are new and yours; sub-projects between boards imported together stay linked."
+
+#: inventory/api.py:208
+msgid "Un nodo della lavagna non può essere un servizio."
+msgstr "A board node cannot be a service."
+
+#: boards/models.py:289
+msgid "Una lavagna può essere sotto-progetto in un solo nodo."
+msgstr "A board can be a sub-project in only one node."
+
+#: wiki/views.py:406
+msgid "Una pagina non può stare dentro sé stessa o dentro una sua sottopagina."
+msgstr "A page cannot be inside itself or inside one of its sub-pages."
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "Una password è salvata (cifrata). Lascia vuoto per mantenerla."
+msgstr "A password is saved (encrypted). Leave empty to keep it."
+
+#: wiki/templates/wiki/home.html
+msgid "Uno spazio raccoglie pagine collegate tra loro. Si condivide come una lavagna: modifica o sola lettura."
+msgstr "A space collects related pages. It is shared like a board: edit or read only."
+
+#: boards/ldap_admin.py:50
+msgid "Usa StartTLS (con ldap://)"
+msgstr "Use StartTLS (with ldap://)"
+
+#: boards/admin.py:143
+msgid "Utente"
+msgstr "User"
+
+#: boards/ldap_admin.py:59
+msgid "Utente di prova"
+msgstr "Test user"
+
+#: wiki/views.py:277
+#, python-brace-format
+msgid "Utente «{username}» non trovato."
+msgstr "User “{username}” not found."
+
+#: boards/templates/admin/boards/ldap_settings.html
+msgid "Utenti"
+msgstr "Users"
+
+#: boards/admin.py:159
+#, python-brace-format
+msgid "Utenti bloccati: {n}."
+msgstr "Users blocked: {n}."
+
+#: boards/admin.py:164
+#, python-brace-format
+msgid "Utenti sbloccati: {n}."
+msgstr "Users unblocked: {n}."
+
+#: boards/admin.py:16
+msgid "Utenti, lavagne e accesso"
+msgstr "Users, boards and sign-in"
+
+#: boards/templates/boards/profile.html
+msgid ""
+"Vale per l’interfaccia, i messaggi e il pannello di amministrazione. Quello che scrivi nelle lavagne (nomi, note, "
+"descrizioni) non viene tradotto. Con «Automatica» si usa la lingua del browser: l’inglese se è impostato in inglese, "
+"altrimenti l’italiano."
+msgstr ""
+"This applies to the interface, messages and the administration panel. What you write in boards (names, notes, "
+"descriptions) is not translated. With “Automatic” the browser language is used: English if the browser is set to "
+"English, otherwise Italian."
+
+#: inventory/api.py:161
+msgid "Valore non valido."
+msgstr "Invalid value."
+
+#: boards/ldap_admin.py:51
+msgid "Verifica il certificato del server"
+msgstr "Verify the server's certificate"
+
+#: boards/templates/boards/import.html
+#, python-format
+msgid "Verranno aggiunti %(nodes)s nodi e %(links)s collegamenti."
+msgstr "%(nodes)s nodes and %(links)s links will be added."
+
+#: boards/api.py:229
+msgid "Versione non trovata."
+msgstr "Version not found."
+
+#: wiki/templates/wiki/edit.html
+msgid "Vista"
+msgstr "View"
+
+#: boards/api.py:143
+msgid "`base_rev` deve essere un intero >= 0."
+msgstr "`base_rev` must be an integer >= 0."
+
+#: boards/api.py:102
+msgid "`data.name` deve essere una stringa."
+msgstr "`data.name` must be a string."
+
+#: boards/api.py:98
+#, python-brace-format
+msgid "`data.{key}` deve essere un elenco."
+msgstr "`data.{key}` must be a list."
+
+#: boards/api.py:94
+msgid "`data` deve essere un oggetto."
+msgstr "`data` must be an object."
+
+#: boards/api.py:118
+#, python-brace-format
+msgid "`kind` deve essere uno tra: {kinds}."
+msgstr "`kind` must be one of: {kinds}."
+
+#: boards/models.py:415
+msgid "accesso LDAP attivo"
+msgstr "LDAP sign-in enabled"
+
+#: boards/models.py:417
+msgid "account di servizio (DN)"
+msgstr "service account (DN)"
+
+#: inventory/models.py:289
+msgid "agente sulla macchina"
+msgstr "host agent"
+
+#: inventory/models.py:290
+msgid "agenti sulle macchine"
+msgstr "host agents"
+
+#: wiki/models.py:239
+msgid "allegati"
+msgstr "attachments"
+
+#: wiki/models.py:238
+msgid "allegato"
+msgstr "attachment"
+
+#: inventory/models.py:126
+msgid "asset"
+msgstr "asset"
+
+#: boards/models.py:421
+msgid "attributo del nome utente"
+msgstr "user name attribute"
+
+#: wiki/templates/wiki/history.html
+msgid "attuale"
+msgstr "current"
+
+#: wiki/models.py:185
+msgid "autore"
+msgstr "author"
+
+#: boards/models.py:419
+msgid "base di ricerca"
+msgstr "search base"
+
+#: wiki/models.py:230
+msgid "caricato da"
+msgstr "uploaded by"
+
+#: wiki/models.py:233
+msgid "caricato il"
+msgstr "uploaded on"
+
+#: wiki/templates/wiki/edit.html
+msgid "codice"
+msgstr "code"
+
+#: wiki/models.py:311
+msgid "collegamenti alle lavagne"
+msgstr "links to boards"
+
+#: wiki/models.py:310
+msgid "collegamento a una lavagna"
+msgstr "link to a board"
+
+#: wiki/models.py:75
+msgid "condivisione"
+msgstr "sharing"
+
+#: wiki/models.py:76
+msgid "condivisioni"
+msgstr "sharings"
+
+#: boards/models.py:433
+msgid "configurazione LDAP / Active Directory"
+msgstr "LDAP / Active Directory configuration"
+
+#: boards/models.py:160
+msgid "contenuto"
+msgstr "content"
+
+#: inventory/models.py:98
+msgid "controllo"
+msgstr "check"
+
+#: wiki/templates/wiki/edit.html
+msgid "corsivo"
+msgstr "italic"
+
+#: boards/models.py:427
+msgid "crea gli utenti al primo accesso"
+msgstr "create users on first sign-in"
+
+#: wiki/models.py:189
+msgid "creata il"
+msgstr "created on"
+
+#: wiki/models.py:41
+msgid "creato il"
+msgstr "created on"
+
+#: wiki/templates/wiki/version.html
+msgid "d/m/Y H:i"
+msgstr "Y-m-d H:i"
+
+#: inventory/models.py:158
+msgid "data e ora"
+msgstr "date and time"
+
+#: wiki/templates/wiki/edit.html
+msgid "descrizione"
+msgstr "description"
+
+#: inventory/models.py:182
+msgid "destinazione"
+msgstr "target"
+
+#: wiki/templates/wiki/space.html
+#, python-format
+msgid "di %(owner)s"
+msgstr "by %(owner)s"
+
+#: wiki/models.py:227
+msgid "dimensione"
+msgstr "size"
+
+#: inventory/models.py:229
+msgid "elementi scoperti"
+msgstr "discovered items"
+
+#: inventory/models.py:228
+msgid "elemento scoperto"
+msgstr "discovered item"
+
+#: inventory/models.py:159
+msgid "esito"
+msgstr "result"
+
+#: inventory/models.py:186
+msgid "etichetta"
+msgstr "label"
+
+#: inventory/models.py:259
+msgid "eventi"
+msgstr "events"
+
+#: inventory/models.py:258
+msgid "evento"
+msgstr "event"
+
+#: wiki/models.py:280
+msgid "file"
+msgstr "file"
+
+#: boards/models.py:424
+msgid "file dei certificati CA"
+msgstr "CA certificates file"
+
+#: boards/models.py:426
+msgid "filtro del gruppo"
+msgstr "group filter"
+
+#: boards/models.py:420
+msgid "filtro utente"
+msgstr "user filter"
+
+#: wiki/templates/wiki/edit.html
+msgid "grassetto"
+msgstr "bold"
+
+#: boards/models.py:425
+msgid "gruppo richiesto (DN)"
+msgstr "required group (DN)"
+
+#: wiki/models.py:35
+msgid "identificativo"
+msgstr "identifier"
+
+#: wiki/templates/wiki/edit.html
+msgid "immagine"
+msgstr "image"
+
+#: boards/models.py:360
+msgid "immagine del profilo"
+msgstr "profile picture"
+
+#: inventory/models.py:84
+msgid "indirizzi IP"
+msgstr "IP addresses"
+
+#: wiki/models.py:98
+msgid "indirizzo"
+msgstr "address"
+
+#: boards/models.py:416
+msgid "indirizzo del server"
+msgstr "server address"
+
+#: inventory/models.py:279
+msgid "intervallo (secondi)"
+msgstr "interval (seconds)"
+
+#: inventory/models.py:160
+msgid "latenza (ms)"
+msgstr "latency (ms)"
+
+#: wiki/models.py:305
+msgid "lavagna"
+msgstr "board"
+
+#: boards/models.py:64
+msgid "lavagne"
+msgstr "boards"
+
+#: boards/ldap_admin.py:23
+msgid "ldap:// (porta 389) oppure ldaps:// (porta 636, consigliato)."
+msgstr "ldap:// (port 389) or ldaps:// (port 636, recommended)."
+
+#: boards/templates/registration/login.html
+msgid "licenza AGPL-3.0"
+msgstr "AGPL-3.0 license"
+
+#: boards/models.py:356
+msgid "lingua"
+msgstr "language"
+
+#: wiki/templates/wiki/edit.html
+msgid "manuale"
+msgstr "manual"
+
+#: wiki/templates/wiki/space.html
+msgid "modifica"
+msgstr "edit"
+
+#: wiki/templates/wiki/page.html
+msgid "modificata"
+msgstr "modified"
+
+#: wiki/models.py:104
+msgid "modificata da"
+msgstr "modified by"
+
+#: wiki/models.py:102
+msgid "modificata il"
+msgstr "modified on"
+
+#: wiki/models.py:42
+msgid "modificato il"
+msgstr "modified on"
+
+#: boards/models.py:366
+msgid "mostra gli schemi dei backup"
+msgstr "show backup diagrams"
+
+#: boards/models.py:367
+msgid "mostra gli schemi di rete"
+msgstr "show network diagrams"
+
+#: inventory/models.py:76
+msgid "nodo"
+msgstr "node"
+
+#: inventory/models.py:276
+msgid "nome"
+msgstr "name"
+
+#: inventory/models.py:86
+msgid "nome host"
+msgstr "host name"
+
+#: wiki/models.py:188
+msgid "nota"
+msgstr "note"
+
+#: inventory/models.py:89
+msgid "note"
+msgstr "notes"
+
+#: inventory/models.py:181
+msgid "origine"
+msgstr "origin"
+
+#: inventory/models.py:81
+msgid "ospitato da"
+msgstr "hosted by"
+
+#: wiki/models.py:111
+msgid "pagina"
+msgstr "page"
+
+#: wiki/models.py:112
+msgid "pagine"
+msgstr "pages"
+
+#: wiki/templates/wiki/new_from_board.html
+msgid "poi torna sulla lavagna."
+msgstr "then come back to the board."
+
+#: inventory/models.py:161
+msgid "porta"
+msgstr "port"
+
+#: inventory/models.py:102
+msgid "porte aperte"
+msgstr "open ports"
+
+#: boards/models.py:371
+msgid "profili"
+msgstr "profiles"
+
+#: boards/models.py:370
+msgid "profilo"
+msgstr "profile"
+
+#: wiki/models.py:39
+msgid "proprietario"
+msgstr "owner"
+
+#: inventory/models.py:162
+msgid "protocollo"
+msgstr "protocol"
+
+#: inventory/models.py:192
+msgid "relazione"
+msgstr "relation"
+
+#: inventory/models.py:193
+msgid "relazioni"
+msgstr "relations"
+
+#: inventory/models.py:88
+msgid "responsabile"
+msgstr "person in charge"
+
+#: wiki/models.py:181
+msgid "revisione"
+msgstr "revision"
+
+#: wiki/models.py:71
+msgid "ruolo"
+msgstr "role"
+
+#: boards/models.py:359
+msgid "ruolo o mansione"
+msgstr "role or job title"
+
+#: inventory/models.py:87
+msgid "sede"
+msgstr "site"
+
+#: wiki/templates/wiki/space.html
+msgid "sola lettura"
+msgstr "read-only"
+
+#: boards/models.py:216
+msgid "sotto-progetti"
+msgstr "sub-projects"
+
+#: boards/models.py:215
+msgid "sotto-progetto"
+msgstr "sub-project"
+
+#: boards/templates/boards/list.html
+#, python-format
+msgid "sotto-progetto di %(name)s"
+msgstr "sub-project of %(name)s"
+
+#: wiki/models.py:49
+msgid "spazi di documentazione"
+msgstr "documentation spaces"
+
+#: wiki/models.py:48
+msgid "spazio di documentazione"
+msgstr "documentation space"
+
+#: inventory/models.py:169
+msgid "stati rilevati"
+msgstr "check results"
+
+#: inventory/models.py:104
+msgid "stato"
+msgstr "status"
+
+#: inventory/models.py:168
+msgid "stato rilevato"
+msgstr "check result"
+
+#: inventory/models.py:90
+msgid "tag"
+msgstr "tags"
+
+#: boards/models.py:358
+msgid "telefono"
+msgstr "phone"
+
+#: boards/models.py:357
+msgid "tema"
+msgstr "theme"
+
+#: wiki/templates/wiki/edit.html
+msgid "testo"
+msgstr "text"
+
+#: wiki/templates/wiki/edit.html
+msgid "testo rientrato"
+msgstr "indented text"
+
+#: inventory/models.py:183
+msgid "tipo"
+msgstr "type"
+
+#: inventory/models.py:77
+msgid "tipo di nodo"
+msgstr "node type"
+
+#: wiki/models.py:182
+msgid "titolo"
+msgstr "title"
+
+#: wiki/models.py:190
+msgid "ultimo salvataggio"
+msgstr "last save"
+
+#: boards/models.py:423
+msgid "verifica il certificato"
+msgstr "verify the certificate"
+
+#: boards/models.py:171
+msgid "versione"
+msgstr "version"
+
+#: wiki/models.py:194
+msgid "versione della pagina"
+msgstr "page version"
+
+#: boards/models.py:172
+msgid "versioni"
+msgstr "versions"
+
+#: wiki/models.py:195
+msgid "versioni delle pagine"
+msgstr "page versions"
+
+#: inventory/models.py:95
+msgid "visibile sullo schermo"
+msgstr "shown on screen"
+
+#: boards/models.py:365
+msgid "vista delle lavagne"
+msgstr "board view"
+
+#: wiki/templates/wiki/edit.html
+msgid "voce"
+msgstr "item"
+
+#: boards/api.py:241
+#, python-brace-format
+msgid "{name} (copia)"
+msgstr "{name} (copy)"
+
+#: boards/admin.py:14
+#, python-brace-format
+msgid "{name} · Amministrazione"
+msgstr "{name} · Administration"
+
+#: boards/archive.py:164
+#, python-brace-format
+msgid "«{file}»: archivio zip non valido."
+msgstr "“{file}”: invalid zip archive."
+
+#: boards/archive.py:179
+#, python-brace-format
+msgid "«{file}»: il file è troppo grande."
+msgstr "“{file}”: the file is too large."
+
+#: boards/archive.py:169
+#, python-brace-format
+msgid "«{file}»: l’archivio non contiene file {ext}."
+msgstr "“{file}”: the archive contains no {ext} files."
+
+#: boards/archive.py:148
+#, python-brace-format
+msgid "«{file}»: non contiene una lavagna."
+msgstr "“{file}”: it does not contain a board."
+
+#: boards/archive.py:133
+#, python-brace-format
+msgid "«{file}»: non è un file di lavagna valido (JSON non leggibile)."
+msgstr "“{file}”: not a valid board file (unreadable JSON)."
+
+#: boards/archive.py:154
+#, python-brace-format
+msgid "«{file}»: tipo di lavagna sconosciuto."
+msgstr "“{file}”: unknown board type."
+
+#: boards/archive.py:140
+#, python-brace-format
+msgid "«{file}»: versione del formato non supportata, aggiorna l’applicazione."
+msgstr "“{file}”: unsupported format version, update the application."
+
+#: inventory/sync.py:260
+#, python-brace-format
+msgid "«{name}» aggiunto all'inventario"
+msgstr "“{name}” added to the inventory"
+
+#: boards/models.py:274
+#, python-brace-format
+msgid "«{name}» contiene questa lavagna: sarebbe un ciclo."
+msgstr "“{name}” contains this board: it would be a cycle."
+
+#: boards/views.py:232
+#, python-brace-format
+msgid "«{name}» fa parte di una gerarchia di sotto-progetti: serve la conferma esplicita."
+msgstr "“{name}” is part of a sub-project hierarchy: explicit confirmation is required."
+
+#: inventory/api.py:385
+#, python-brace-format
+msgid "«{name}» modificato: {fields}"
+msgstr "“{name}” changed: {fields}"
+
+#: inventory/api.py:365
+#, python-brace-format
+msgid "«{name}» tolto dall'inventario"
+msgstr "“{name}” removed from the inventory"
+
+#: inventory/sync.py:262
+#, python-brace-format
+msgid "«{name}» tolto dalla lavagna"
+msgstr "“{name}” removed from the board"
+
+#: boards/models.py:276
+#, python-brace-format
+msgid "«{name}» è già un sotto-progetto di un'altra lavagna."
+msgstr "“{name}” is already a sub-project of another board."
+
+#: boards/views.py:67
+#, python-brace-format
+msgid ""
+"«{name}» è il sotto-progetto di un nodo di un’altra lavagna: il nodo resterà e mostrerà che la lavagna collegata non "
+"esiste più."
+msgstr ""
+"“{name}” is the sub-project of a node on another board: the node will stay and will show that the linked board no "
+"longer exists."
+
+#: boards/views.py:64
+#, python-brace-format
+msgid ""
+"«{name}» è il sotto-progetto di un nodo di «{parent}»: il nodo resterà e mostrerà che la lavagna collegata non esiste"
+" più."
+msgstr ""
+"“{name}” is the sub-project of a node on “{parent}”: the node will stay and will show that the linked board no longer"
+" exists."
+
+#: wiki/views.py:517
+#, python-brace-format
+msgid "«{name}» è troppo grande (massimo {mb} MB)."
+msgstr "“{name}” is too large (at most {mb} MB)."
+
+#: boards/bulk_import.py:191
+#, python-brace-format
+msgid "«{node}» non ha porte: lascia vuota la porta."
+msgstr "“{node}” has no ports: leave the port empty."
+
+#: inventory/api.py:118
+#, python-brace-format
+msgid "«{value}» non è un indirizzo IP valido."
+msgstr "“{value}” is not a valid IP address."
+
+#: inventory/api.py:462
+msgid "È un collegamento della lavagna: toglilo dalla lavagna."
+msgstr "It is a link of the board: remove it from the board."
+
+#: inventory/api.py:361
+msgid "È un nodo della lavagna: toglilo dalla lavagna."
+msgstr "It is a node of the board: remove it from the board."
+
+#: wiki/templates/wiki/edit.html
+msgid "— nessuna (primo livello) —"
+msgstr "— none (top level) —"
+
+#: boards/templates/boards/import.html
+#, python-format
+msgid "…e altri %(n)s nodi."
+msgstr "…and %(n)s more nodes."
+
+#: boards/templates/boards/import.html
+#, python-format
+msgid "…e altri %(n)s problemi."
+msgstr "…and %(n)s more problems."
+
+#: wiki/templates/wiki/edit.html
+msgid "↑↓ per scegliere, Invio per inserire, # per i nodi, Esc per chiudere"
+msgstr "↑↓ to choose, Enter to insert, # for the nodes, Esc to close"
+

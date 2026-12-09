@@ -1,0 +1,20 @@
+{% extends "wiki/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Impostazioni" %} · {{ space.name }}{% endblock %}
+{% block content %}
+<nav class="wiki-crumbs" aria-label="{% translate 'Percorso' %}"><a href="{% url 'wiki-home' %}">{% translate "Documentazione" %}</a> / <a href="{% url 'wiki-space' space.public_id %}">{{ space.name }}</a></nav>
+<h1>{% translate "Impostazioni dello spazio" %}</h1>
+<form method="post" class="wiki-form">
+  {% csrf_token %}
+  <label class="fld"><span class="lbl">{% translate "Nome" %}</span><input type="text" name="name" value="{{ space.name }}" maxlength="200" required></label>
+  <label class="fld"><span class="lbl">{% translate "Descrizione" %}</span><input type="text" name="description" value="{{ space.description }}" maxlength="500"></label>
+  <div><button class="btn primary" type="submit">{% translate "Salva" %}</button></div>
+</form>
+
+<h2>{% translate "Eliminazione" %}</h2>
+<form method="post" action="{% url 'wiki-space-delete' space.public_id %}" data-confirm="{{ confirm_text }}">
+  {% csrf_token %}
+  <p class="muted">{% translate "Elimina lo spazio con tutte le pagine, gli allegati e la cronologia." %}</p>
+  <button class="btn danger" type="submit">{% translate "Elimina lo spazio" %}</button>
+</form>
+{% endblock %}

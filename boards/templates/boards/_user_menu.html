@@ -1,0 +1,55 @@
+{% load i18n %}{# User button in the top bar: opens a small panel with profile, theme, administration and sign-out. #}
+<details class="menu user-menu" id="userMenu">
+  <summary class="user-btn" aria-label="{% translate 'Menu utente' %}" title="{% translate 'Profilo, tema e uscita' %}">
+    {% include "boards/_avatar.html" with size="sm" %}
+    <span class="user-name">{{ account.display_name }}</span>
+    <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </summary>
+  <div class="menu-pop user-pop">
+    <div class="user-head">
+      {% include "boards/_avatar.html" with size="lg" %}
+      <div class="user-id">
+        <strong>{{ account.display_name }}</strong>
+        <span class="muted">{{ account.email|default:user.get_username }}</span>
+        {% if account.job_title %}<span class="muted">{{ account.job_title }}</span>{% endif %}
+        {% if show_role %}<span class="role-chip">{% if role == "owner" %}{% translate "Proprietario" %}{% elif role == "editor" %}{% translate "Modifica" %}{% else %}{% translate "Sola lettura" %}{% endif %}</span>{% endif %}
+      </div>
+    </div>
+    <a class="menu-item" href="{% url 'profile' %}?next={{ request.get_full_path|urlencode }}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      {% translate "Profilo e impostazioni" %}
+    </a>
+    <a class="menu-item" href="{% url 'wiki-home' %}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3M8 7h7M8 11h5"/></svg>
+      {% translate "Documentazione" %}
+    </a>
+    {% if "vault" in FEATURES %}<a class="menu-item" href="{% url 'vault-home' %}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      {% translate "Password" %}
+    </a>{% endif %}
+    {% if user.is_staff %}<a class="menu-item" href="{% url 'admin:index' %}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/></svg>
+      {% translate "Amministrazione" %}
+    </a>{% endif %}
+    <a class="menu-item" href="{{ SOURCE_CODE_URL }}" target="_blank" rel="noopener" title="{% translate 'Licenza AGPL-3.0: il codice di questa installazione' %}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+      {% translate "Codice sorgente" %}
+    </a>
+    <div class="menu-section">
+      <span class="lbl">{% translate "Tema" %}</span>
+      <form method="post" action="{% url 'profile-theme' %}" class="theme-switch" data-theme-switch>
+        {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit" name="theme" value="" aria-pressed="{% if not account.theme %}true{% else %}false{% endif %}">{% translate "Automatico" %}</button>
+        <button type="submit" name="theme" value="light" aria-pressed="{% if account.theme == 'light' %}true{% else %}false{% endif %}">{% translate "Chiaro" %}</button>
+        <button type="submit" name="theme" value="dark" aria-pressed="{% if account.theme == 'dark' %}true{% else %}false{% endif %}">{% translate "Scuro" %}</button>
+      </form>
+    </div>
+    <hr>
+    <form method="post" action="{% url 'logout' %}" class="logout">{% csrf_token %}
+      <button class="menu-item danger" type="submit">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>
+        {% translate "Esci" %}
+      </button>
+    </form>
+  </div>
+</details>

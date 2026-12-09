@@ -1,0 +1,1 @@
+<span class="avatar{% if size %} avatar-{{ size }}{% endif %}" aria-hidden="true">{% if account.avatar_url %}<img src="{{ account.avatar_url }}" alt="" width="96" height="96">{% else %}{{ account.initials }}{% endif %}</span>

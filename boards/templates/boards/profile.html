@@ -1,0 +1,58 @@
+{% extends "boards/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Profilo" %} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<p><a href="{{ back }}">← {% translate "Indietro" %}</a></p>
+<h1>{% translate "Profilo" %}</h1>
+<form method="post" enctype="multipart/form-data" class="profile">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+
+  <section class="profile-card">
+    <span id="avatarPreview">{% include "boards/_avatar.html" with size="xl" %}</span>
+    <div class="profile-card-main">
+      <strong class="profile-name">{{ account.display_name }}</strong>
+      <span class="muted">{{ user.get_username }}{% if account.job_title %} · {{ account.job_title }}{% endif %}</span>
+      <div class="avatar-actions">
+        <label class="btn small" for="{{ form.avatar.id_for_label }}">{% if has_avatar %}{% translate "Cambia immagine…" %}{% else %}{% translate "Carica un’immagine…" %}{% endif %}</label>
+        {{ form.avatar }}
+        {% if has_avatar %}<label class="check">{{ form.remove_avatar }} {{ form.remove_avatar.label }}</label>{% endif %}
+      </div>
+      <span class="muted small" id="avatarHint">{% translate "PNG, JPEG, WebP o GIF, al massimo 1 MB. Viene ritagliata a quadrato e ridotta a 256 pixel. Salva per confermare." %}</span>
+      {% for error in form.avatar.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </div>
+  </section>
+
+  <h2>{% translate "Dati personali" %}</h2>
+  <div class="profile-grid">
+    {% for field in personal_fields %}
+    <label class="fld{% if field.errors %} has-error{% endif %}"><span class="lbl">{{ field.label }}</span>
+      {{ field }}
+      {% if field.help_text %}<span class="muted small">{{ field.help_text }}</span>{% endif %}
+      {% for error in field.errors %}<span class="error">{{ error }}</span>{% endfor %}
+    </label>
+    {% endfor %}
+  </div>
+
+  <h2>{% translate "Preferenze" %}</h2>
+  <div class="profile-grid">
+    <label class="fld"><span class="lbl">{{ form.language.label }}</span>{{ form.language }}</label>
+  </div>
+  <p class="muted small">{% translate "Vale per l’interfaccia, i messaggi e il pannello di amministrazione. Quello che scrivi nelle lavagne (nomi, note, descrizioni) non viene tradotto. Con «Automatica» si usa la lingua del browser: l’inglese se è impostato in inglese, altrimenti l’italiano." %}</p>
+
+  <fieldset class="theme-pick">
+    <legend class="lbl">{{ form.theme.label }}</legend>
+    {% for option in form.theme %}
+    <label class="theme-opt">
+      {{ option.tag }}
+      <span class="swatch swatch-{{ option.data.value|default:'auto' }}" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>{{ option.choice_label }}</span>
+    </label>
+    {% endfor %}
+  </fieldset>
+  <p class="muted small">{% translate "Il tema vale su tutte le pagine, sull’editor e sul pannello di amministrazione, su qualunque browser con cui accedi. Si cambia al volo anche dal menu con il tuo nome, in alto a destra." %}</p>
+
+  <div class="profile-actions"><button class="btn primary" type="submit">{% translate "Salva" %}</button></div>
+</form>
+<script src="{% static 'js/profile.js' %}" defer></script>
+{% endblock %}

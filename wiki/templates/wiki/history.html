@@ -1,0 +1,20 @@
+{% extends "wiki/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Cronologia" %} · {{ page.title }}{% endblock %}
+{% block content %}
+<nav class="wiki-crumbs" aria-label="{% translate 'Percorso' %}">
+  <a href="{% url 'wiki-home' %}">{% translate "Documentazione" %}</a> / <a href="{% url 'wiki-space' space.public_id %}">{{ space.name }}</a> / <a href="{% url 'wiki-page' space.public_id page.slug %}">{{ page.title }}</a>
+</nav>
+<h1>{% blocktranslate with title=page.title %}Cronologia di «{{ title }}»{% endblocktranslate %}</h1>
+<p class="muted">{% translate "I salvataggi della stessa persona a pochi minuti di distanza sono raggruppati in una versione." %}</p>
+<ul class="cards">
+  {% for v in versions %}
+  <li class="card">
+    <a class="card-main" href="{% url 'wiki-version' space.public_id page.slug v.pk %}">
+      <strong>r{{ v.rev }} · {{ v.title }}{% if v.rev == page.rev %} <span class="kind-tag">{% translate "attuale" %}</span>{% endif %}</strong>
+      <span class="meta">{% translate "d/m/Y H:i" as date_format %}{{ v.updated_at|date:date_format }}{% if v.author %} · {{ v.author.get_username }}{% endif %}{% if v.label %} · {{ v.label }}{% endif %}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

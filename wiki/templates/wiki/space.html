@@ -1,0 +1,35 @@
+{% extends "wiki/base.html" %}
+{% load i18n %}
+{% block title %}{{ space.name }} · {% translate "Documentazione" %}{% endblock %}
+{% block wrap_class %} wide{% endblock %}
+{% block content %}
+<nav class="wiki-crumbs" aria-label="{% translate 'Percorso' %}"><a href="{% url 'wiki-home' %}">{% translate "Documentazione" %}</a></nav>
+<div class="list-head">
+  <h1>{{ space.name }}</h1>
+  <div class="list-head-actions">
+    {% if can_edit %}<a class="btn primary" href="{% url 'wiki-page-new' space.public_id %}">{% translate "Nuova pagina" %}</a>{% endif %}
+    {% if role == "owner" %}<a class="btn" href="{% url 'wiki-space-share' space.public_id %}">{% translate "Condividi" %}</a>
+    <a class="btn" href="{% url 'wiki-space-settings' space.public_id %}">{% translate "Impostazioni" %}</a>{% endif %}
+  </div>
+</div>
+{% if space.description %}<p class="muted">{{ space.description }}</p>{% endif %}
+{% if role != "owner" %}<p class="who">{% blocktranslate with owner=space.owner.get_username %}di {{ owner }}{% endblocktranslate %} · {% if role == "editor" %}{% translate "modifica" %}{% else %}{% translate "sola lettura" %}{% endif %}</p>{% endif %}
+
+{% if tree %}
+<div class="space-grid">
+  <section>
+    <h2>{% translate "Pagine" %}</h2>
+    <div class="space-tree">{% include "wiki/_tree.html" with nodes=tree %}</div>
+  </section>
+  <section>
+    <h2>{% translate "Modificate di recente" %}</h2>
+    <ul class="recent">{% for p in recent %}
+      <li><a href="{% url 'wiki-page' space.public_id p.slug %}">{{ p.title }}</a>
+        <span class="meta">{% translate "d/m/Y H:i" as date_format %}{{ p.updated_at|date:date_format }}{% if p.updated_by %} · {{ p.updated_by.get_username }}{% endif %}</span></li>
+    {% endfor %}</ul>
+  </section>
+</div>
+{% else %}
+<p class="muted list-empty">{% if can_edit %}{% translate "Lo spazio è vuoto: crea la prima pagina con «Nuova pagina»." %}{% else %}{% translate "Lo spazio è vuoto." %}{% endif %}</p>
+{% endif %}
+{% endblock %}

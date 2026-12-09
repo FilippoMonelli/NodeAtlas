@@ -1,0 +1,65 @@
+{% extends "wiki/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Documentazione" %} · {{ APP_NAME }}{% endblock %}
+{% block wrap_class %} wide{% endblock %}
+{% block content %}
+<div class="list-head">
+  <h1>{% translate "Documentazione" %}</h1>
+  <div class="list-head-actions">
+    <details class="new-board" id="newSpace">
+      <summary class="btn primary">{% translate "Nuovo spazio" %}</summary>
+      <form method="post" class="new-board-panel">
+        {% csrf_token %}
+        <label class="fld"><span class="lbl">{% translate "Nome" %}</span>
+          <input type="text" name="name" maxlength="200" placeholder="{% translate 'Es. Procedure IT, Rete sede, Manuali' %}" required></label>
+        <label class="fld"><span class="lbl">{% translate "Descrizione" %}</span>
+          <input type="text" name="description" maxlength="500" placeholder="{% translate 'Facoltativa' %}"></label>
+        <p class="muted small">{% translate "Uno spazio raccoglie pagine collegate tra loro. Si condivide come una lavagna: modifica o sola lettura." %}</p>
+        <button class="btn primary" type="submit">{% translate "Crea spazio" %}</button>
+      </form>
+    </details>
+  </div>
+</div>
+
+<form method="get" class="wiki-search" role="search">
+  <input type="search" name="q" value="{{ query }}" placeholder="{% translate 'Cerca nelle pagine…' %}" aria-label="{% translate 'Cerca nelle pagine' %}">
+  <button class="btn" type="submit">{% translate "Cerca" %}</button>
+  {% if query %}<a class="btn" href="{% url 'wiki-home' %}">{% translate "Azzera" %}</a>{% endif %}
+</form>
+
+{% if query %}
+<h2>{{ results_text }}</h2>
+{% if results %}
+<ul class="cards wiki-results">
+  {% for r in results %}
+  <li class="card"><a class="card-main" href="{% url 'wiki-page' r.page.space.public_id r.page.slug %}">
+    <strong>{{ r.page.title }}</strong>
+    <span class="meta">{{ r.page.space.name }}</span>
+    {% if r.excerpt %}<span class="excerpt">{{ r.excerpt }}</span>{% endif %}
+  </a></li>
+  {% endfor %}
+</ul>
+{% else %}<p class="muted">{% translate "Nessuna pagina contiene questo testo." %}</p>{% endif %}
+<h2>{% translate "Spazi" %}</h2>
+{% endif %}
+
+{% if spaces %}
+<ul class="cards spaces">
+  {% for s in spaces %}
+  <li class="card">
+    <a class="card-main" href="{% url 'wiki-space' s.public_id %}">
+      <strong>{{ s.name }}</strong>
+      {% if s.description %}<span class="excerpt">{{ s.description }}</span>{% endif %}
+      <span class="meta">{{ s.count_text }}{% if s.last_edit %} · {% translate "modificata" %} {% translate "d/m/Y H:i" as date_format %}{{ s.last_edit|date:date_format }}{% endif %}{% if s.my_role != "owner" %} · {% blocktranslate with owner=s.owner.get_username %}di {{ owner }}{% endblocktranslate %} · {% if s.my_role == "editor" %}{% translate "modifica" %}{% else %}{% translate "sola lettura" %}{% endif %}{% endif %}</span>
+    </a>
+    {% if s.my_role == "owner" %}<div class="card-actions">
+      <a class="btn small" href="{% url 'wiki-space-share' s.public_id %}">{% translate "Condividi" %}</a>
+      <a class="btn small" href="{% url 'wiki-space-settings' s.public_id %}">{% translate "Impostazioni" %}</a>
+    </div>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted list-empty">{% translate "Non hai ancora nessuno spazio: creane uno con «Nuovo spazio», poi aggiungi le pagine." %}</p>
+{% endif %}
+{% endblock %}
