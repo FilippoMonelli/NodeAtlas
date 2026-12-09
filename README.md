@@ -530,7 +530,7 @@ npm run typecheck         # JSDoc types of the frontend (TypeScript, no build st
 
 ## Contributing
 
-See `CONTRIBUTING.md`: how to set up, the checks to run and the Contributor License Agreement.
+See `CONTRIBUTING.md`: how to set up, the checks to run and the license of contributions.
 
 ## License
 

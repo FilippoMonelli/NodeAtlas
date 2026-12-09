@@ -11,15 +11,12 @@ Thank you for wanting to help. Bug reports, ideas, translations and code are all
 - **Security problems**: do not open a public issue; report them privately with "Report a vulnerability" in the
   repository's Security tab.
 
-## License and Contributor License Agreement
+## License
 
 NodeAtlas is released under the GNU Affero General Public License, version 3 (AGPL-3.0-only): see `LICENSE`.
 
-Before your first pull request can be merged you are asked to sign a **Contributor License Agreement** (CLA); a bot
-asks you in the pull request, and signing takes one click. You keep the copyright of what you write. The CLA lets
-the maintainer distribute your contribution as part of NodeAtlas under the AGPL and, if needed, under other licenses
-too (for example a commercial license for organisations that cannot use the AGPL). This keeps that option open for
-the whole project; without it every contributor would have to be asked again.
+Contributions are accepted under the same license: by opening a pull request you agree that your contribution is
+distributed as part of NodeAtlas under the AGPL-3.0-only. You keep the copyright of what you write.
 
 By contributing you also confirm that you wrote the code yourself, or have the right to contribute it.
 
