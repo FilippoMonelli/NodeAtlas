@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NodeAtlas – The atlas of your infrastructure</title>
+    <meta
+      name="description"
+      content="NodeAtlas is a self-hosted, open source web app to draw and document company infrastructure: network diagrams, backup plans, an inventory and a wiki."
+    />
+    <meta property="og:title" content="NodeAtlas – The atlas of your infrastructure" />
+    <meta
+      property="og:description"
+      content="Draw your network and your backup plan, keep an inventory and the documentation next to them. Self-hosted, open source (AGPL-3.0)."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="img/network-light.webp" />
+    <link rel="icon" href="img/icona.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      // Pick the language before the first paint: saved choice, otherwise the browser's.
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem('na-lang');
+        } catch (e) {}
+        var lang = saved || ((navigator.language || 'en').toLowerCase().indexOf('it') === 0 ? 'it' : 'en');
+        document.documentElement.lang = lang;
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top" aria-label="NodeAtlas">
+          <img src="img/icona.svg" alt="" width="32" height="32" />
+          <span>Node<b>Atlas</b></span>
+        </a>
+        <nav class="nav-links">
+          <a href="#features"><span lang="en">Features</span><span lang="it">Funzioni</span></a>
+          <a href="#boards"><span lang="en">Boards</span><span lang="it">Lavagne</span></a>
+          <a href="#install"><span lang="en">Install</span><span lang="it">Installazione</span></a>
+          <button class="lang-btn" type="button" id="langBtn" aria-label="Language / Lingua">
+            <span lang="en">IT</span><span lang="it">EN</span>
+          </button>
+          <a class="btn btn-small" href="https://github.com/FilippoMonelli/NodeAtlas">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <p class="eyebrow">
+            <span lang="en">Open source · self-hosted · AGPL-3.0</span
+            ><span lang="it">Open source · self-hosted · AGPL-3.0</span>
+          </p>
+          <h1>
+            <span lang="en">The atlas of your <em>infrastructure</em></span>
+            <span lang="it">L’atlante della tua <em>infrastruttura</em></span>
+          </h1>
+          <p class="lead">
+            <span lang="en"
+              >Draw your network and your backup plan on an interactive board, keep the inventory and the documentation
+              right next to them, and share it all with your team.</span
+            >
+            <span lang="it"
+              >Disegna la rete e il piano di backup su una lavagna interattiva, tieni accanto l’inventario e la
+              documentazione, e condividi tutto con il tuo team.</span
+            >
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#install"
+              ><span lang="en">Get started</span><span lang="it">Inizia</span></a
+            >
+            <a class="btn btn-ghost" href="https://github.com/FilippoMonelli/NodeAtlas"
+              ><span lang="en">View on GitHub</span><span lang="it">Vedi su GitHub</span></a
+            >
+          </div>
+          <figure class="shot shot-hero">
+            <div class="shot-bar"><i></i><i></i><i></i></div>
+            <picture>
+              <source srcset="img/network-dark.webp" media="(prefers-color-scheme: dark)" />
+              <img
+                src="img/network-light.webp"
+                width="1600"
+                height="1000"
+                alt="NodeAtlas network diagram: firewall, switches with their ports, access point and clients on two VLANs"
+              />
+            </picture>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="section">
+        <div class="wrap">
+          <h2>
+            <span lang="en">Everything about your infrastructure, in one place</span>
+            <span lang="it">Tutta la tua infrastruttura, in un solo posto</span>
+          </h2>
+          <div class="grid">
+            <article class="card">
+              <div class="ic" style="--c: var(--c-switch)">
+                <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2" /><path d="M7 12h1M10 12h1M13 12h1M16 12h1" /></svg>
+              </div>
+              <h3><span lang="en">Network diagrams</span><span lang="it">Schemi di rete</span></h3>
+              <p>
+                <span lang="en"
+                  >Clients, switches with real ports, firewalls, access points, routers, radio links. VLANs and
+                  subnets, with automatic checks on the graph.</span
+                >
+                <span lang="it"
+                  >Client, switch con le porte reali, firewall, access point, router, ponti radio. VLAN e subnet, con
+                  controlli automatici sul grafo.</span
+                >
+              </p>
+            </article>
+            <article class="card">
+              <div class="ic" style="--c: var(--c-job)">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2" /></svg>
+              </div>
+              <h3><span lang="en">Backup diagrams</span><span lang="it">Schemi dei backup</span></h3>
+              <p>
+                <span lang="en"
+                  >Sources, jobs, repositories and offsite copies. A calendar built from the job schedules shows when
+                  every backup runs.</span
+                >
+                <span lang="it"
+                  >Sorgenti, job, repository e copie offsite. Un calendario costruito dalle pianificazioni mostra
+                  quando gira ogni backup.</span
+                >
+              </p>
+            </article>
+            <article class="card">
+              <div class="ic" style="--c: var(--c-server)">
+                <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5" /><rect x="4" y="14" width="16" height="6" rx="1.5" /><path d="M8 7h.01M8 17h.01" /></svg>
+              </div>
+              <h3><span lang="en">Inventory</span><span lang="it">Inventario</span></h3>
+              <p>
+                <span lang="en"
+                  >Every device you draw becomes an asset, with the VMs, containers and services it hosts. Export it
+                  as CSV whenever you need it.</span
+                >
+                <span lang="it"
+                  >Ogni dispositivo disegnato diventa un asset, con le VM, i container e i servizi che ospita.
+                  Esportalo in CSV quando serve.</span
+                >
+              </p>
+            </article>
+            <article class="card">
+              <div class="ic" style="--c: var(--c-repo)">
+                <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M9 13h7M9 17h5" /></svg>
+              </div>
+              <h3><span lang="en">Documentation wiki</span><span lang="it">Wiki di documentazione</span></h3>
+              <p>
+                <span lang="en"
+                  >Markdown pages with attachments, version history and links straight to boards and nodes.</span
+                >
+                <span lang="it"
+                  >Pagine in Markdown con allegati, cronologia delle versioni e link diretti a lavagne e nodi.</span
+                >
+              </p>
+            </article>
+            <article class="card">
+              <div class="ic" style="--c: var(--c-subproject)">
+                <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1" /><rect x="13" y="4" width="7" height="7" rx="1" /><rect x="4" y="13" width="7" height="7" rx="1" /><path d="M16.5 13v7M13 16.5h7" /></svg>
+              </div>
+              <h3><span lang="en">Zones and sub-projects</span><span lang="it">Zone e sotto-progetti</span></h3>
+              <p>
+                <span lang="en"
+                  >Group sites, racks and buildings into zones; nest boards as sub-projects and link nodes across
+                  boards.</span
+                >
+                <span lang="it"
+                  >Raggruppa sedi, rack ed edifici in zone; annida le lavagne come sotto-progetti e collega nodi tra
+                  lavagne diverse.</span
+                >
+              </p>
+            </article>
+            <article class="card">
+              <div class="ic" style="--c: var(--c-client)">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><path d="M3 19c0-3 3-5 6-5s6 2 6 5" /><circle cx="17" cy="9" r="2.5" /><path d="M16 14c3 0 5 2 5 5" /></svg>
+              </div>
+              <h3><span lang="en">Built for teams</span><span lang="it">Pensato per i team</span></h3>
+              <p>
+                <span lang="en"
+                  >Users, per-board sharing (edit or read-only), version history, conflict detection and sign-in
+                  with Active Directory / LDAP.</span
+                >
+                <span lang="it"
+                  >Utenti, condivisione per lavagna (modifica o sola lettura), cronologia, rilevamento dei conflitti
+                  e accesso con Active Directory / LDAP.</span
+                >
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Boards showcase -->
+      <section id="boards" class="section section-alt">
+        <div class="wrap">
+          <div class="split">
+            <div class="split-text">
+              <p class="eyebrow"><span lang="en">Network diagram</span><span lang="it">Schema di rete</span></p>
+              <h2>
+                <span lang="en">Every port, every VLAN</span><span lang="it">Ogni porta, ogni VLAN</span>
+              </h2>
+              <ul class="ticks">
+                <li>
+                  <span lang="en">Switches from 1 to 96 ports, managed or unmanaged, with PoE and speed</span
+                  ><span lang="it">Switch da 1 a 96 porte, gestiti o non gestiti, con PoE e velocità</span>
+                </li>
+                <li>
+                  <span lang="en">Links follow the nodes and land on the right port</span
+                  ><span lang="it">I collegamenti seguono i nodi e arrivano sulla porta giusta</span>
+                </li>
+                <li>
+                  <span lang="en">Links coloured by VLAN, with subnet checks</span
+                  ><span lang="it">Collegamenti colorati per VLAN, con controllo delle subnet</span>
+                </li>
+                <li>
+                  <span lang="en">Side panel for IP, MAC, model, location and notes</span
+                  ><span lang="it">Pannello laterale per IP, MAC, modello, posizione e note</span>
+                </li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <picture>
+                <source srcset="img/network-dark.webp" media="(prefers-color-scheme: dark)" />
+                <img
+                  src="img/network-inspector-light.webp"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  alt="A switch selected on the network diagram, with its details in the side panel"
+                />
+              </picture>
+            </figure>
+          </div>
+
+          <div class="split split-rev">
+            <div class="split-text">
+              <p class="eyebrow"><span lang="en">Backup diagram</span><span lang="it">Schema dei backup</span></p>
+              <h2>
+                <span lang="en">See where your data goes</span><span lang="it">Guarda dove vanno i tuoi dati</span>
+              </h2>
+              <ul class="ticks">
+                <li>
+                  <span lang="en">Sources → jobs → repositories → offsite copies</span
+                  ><span lang="it">Sorgenti → job → repository → copie offsite</span>
+                </li>
+                <li>
+                  <span lang="en">Retention, criticality, size and immutability on each object</span
+                  ><span lang="it">Retention, criticità, dimensione e immutabilità su ogni oggetto</span>
+                </li>
+                <li>
+                  <span lang="en">Checks that flag sources without a backup or without an offsite copy</span
+                  ><span lang="it">Controlli che segnalano sorgenti senza backup o senza copia offsite</span>
+                </li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <picture>
+                <source srcset="img/backup-dark.webp" media="(prefers-color-scheme: dark)" />
+                <img
+                  src="img/backup-light.webp"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  alt="Backup diagram: three sources, four jobs, two repositories and an immutable offsite copy"
+                />
+              </picture>
+            </figure>
+          </div>
+
+          <div class="split">
+            <div class="split-text">
+              <p class="eyebrow"><span lang="en">Calendar</span><span lang="it">Calendario</span></p>
+              <h2>
+                <span lang="en">Your backup windows at a glance</span
+                ><span lang="it">Le finestre di backup a colpo d’occhio</span>
+              </h2>
+              <ul class="ticks">
+                <li>
+                  <span lang="en">Built automatically from the job schedules</span
+                  ><span lang="it">Costruito automaticamente dalle pianificazioni dei job</span>
+                </li>
+                <li>
+                  <span lang="en">Month and week views, one colour per job</span
+                  ><span lang="it">Vista mese e settimana, un colore per job</span>
+                </li>
+                <li>
+                  <span lang="en">Spot overlaps before they become a problem</span
+                  ><span lang="it">Individua le sovrapposizioni prima che diventino un problema</span>
+                </li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <picture>
+                <source srcset="img/calendar-dark.webp" media="(prefers-color-scheme: dark)" />
+                <img
+                  src="img/calendar-light.webp"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  alt="Monthly calendar of the backup jobs, with the day's runs in the side panel"
+                />
+              </picture>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- More -->
+      <section class="section">
+        <div class="wrap">
+          <h2><span lang="en">And also</span><span lang="it">E inoltre</span></h2>
+          <div class="chips">
+            <span><span lang="en">Export to PNG, SVG, PDF, JSON</span><span lang="it">Export in PNG, SVG, PDF, JSON</span></span>
+            <span><span lang="en">Bulk import from ODS / XLSX</span><span lang="it">Import massivo da ODS / XLSX</span></span>
+            <span><span lang="en">Portable <code>.brd</code> archives</span><span lang="it">Archivi <code>.brd</code> portabili</span></span>
+            <span><span lang="en">Undo / redo and keyboard shortcuts</span><span lang="it">Annulla / ripeti e scorciatoie</span></span>
+            <span><span lang="en">Light and dark theme</span><span lang="it">Tema chiaro e scuro</span></span>
+            <span><span lang="en">Italian and English interface</span><span lang="it">Interfaccia in italiano e inglese</span></span>
+            <span><span lang="en">JSON API</span><span lang="it">API JSON</span></span>
+            <span><span lang="en">Admin panel</span><span lang="it">Pannello di amministrazione</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Install -->
+      <section id="install" class="section section-dark">
+        <div class="wrap install">
+          <div>
+            <p class="eyebrow"><span lang="en">Quick start</span><span lang="it">Avvio rapido</span></p>
+            <h2>
+              <span lang="en">Up and running in a minute</span><span lang="it">Operativo in un minuto</span>
+            </h2>
+            <p>
+              <span lang="en"
+                >NodeAtlas ships with Docker Compose: the app and PostgreSQL 16, with migrations applied at start-up.
+                An optional Caddy service adds HTTPS on your LAN.</span
+              >
+              <span lang="it"
+                >NodeAtlas si avvia con Docker Compose: l’app e PostgreSQL 16, con le migrazioni applicate all’avvio.
+                Un servizio Caddy opzionale aggiunge HTTPS nella tua LAN.</span
+              >
+            </p>
+            <p>
+              <a class="btn btn-primary" href="https://github.com/FilippoMonelli/NodeAtlas#running-with-docker"
+                ><span lang="en">Read the full guide</span><span lang="it">Leggi la guida completa</span></a
+              >
+            </p>
+          </div>
+          <div class="code">
+            <button class="copy" type="button" data-copy="code-install">
+              <span lang="en">Copy</span><span lang="it">Copia</span>
+            </button>
+            <pre id="code-install"><code><span class="c"># 1. get the code</span>
+git clone https://github.com/FilippoMonelli/NodeAtlas.git
+cd NodeAtlas
+
+<span class="c"># 2. set POSTGRES_PASSWORD and the admin account</span>
+cp .env.example .env
+
+<span class="c"># 3. start</span>
+docker compose up -d --build
+
+<span class="c"># open http://localhost:8080</span></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stack -->
+      <section class="section">
+        <div class="wrap stack">
+          <div>
+            <h3>Django</h3>
+            <p><span lang="en">Python backend</span><span lang="it">Backend Python</span></p>
+          </div>
+          <div>
+            <h3>PostgreSQL</h3>
+            <p><span lang="en">or SQLite for development</span><span lang="it">o SQLite per sviluppo</span></p>
+          </div>
+          <div>
+            <h3>Vanilla JS</h3>
+            <p><span lang="en">ES modules, no build step</span><span lang="it">Moduli ES, nessuna build</span></p>
+          </div>
+          <div>
+            <h3>AGPL-3.0</h3>
+            <p><span lang="en">Free software</span><span lang="it">Software libero</span></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <picture>
+          <source srcset="img/logo-dark.svg" media="(prefers-color-scheme: dark)" />
+          <img src="img/logo-light.svg" alt="NodeAtlas" width="150" height="43" />
+        </picture>
+        <p>
+          © 2026 Filippo Monelli ·
+          <a href="https://github.com/FilippoMonelli/NodeAtlas/blob/main/LICENSE">AGPL-3.0</a> ·
+          <a href="https://github.com/FilippoMonelli/NodeAtlas">GitHub</a>
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="site.js"></script>
+  </body>
+</html>
